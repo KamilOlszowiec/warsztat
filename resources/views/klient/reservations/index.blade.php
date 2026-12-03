@@ -100,12 +100,16 @@
                                 <span class="text-sm text-yellow-400">Czeka na potwierdzenie warsztatu – dostaniesz e-mail.</span>
                             @endif
                             <div class="ml-auto flex items-center gap-5">
-                                <a href="{{ route('klient.reservations.edit-termin', $r) }}" class="min-h-[36px] inline-flex items-center text-sm text-zinc-300 hover:text-zinc-100">Zmień termin</a>
-                                <form method="POST" action="{{ route('klient.reservations.cancel', $r) }}"
-                                      onsubmit="return confirm('Na pewno anulować tę rezerwację?');">
-                                    @csrf
-                                    <button type="submit" class="min-h-[36px] text-sm text-red-400 hover:text-red-300">Anuluj</button>
-                                </form>
+                                @if ($r->klientMozeZmienic())
+                                    <a href="{{ route('klient.reservations.edit-termin', $r) }}" class="min-h-[36px] inline-flex items-center text-sm text-zinc-300 hover:text-zinc-100">Zmień termin</a>
+                                    <form method="POST" action="{{ route('klient.reservations.cancel', $r) }}"
+                                          onsubmit="return confirm('Na pewno anulować tę rezerwację?');">
+                                        @csrf
+                                        <button type="submit" class="min-h-[36px] text-sm text-red-400 hover:text-red-300">Anuluj</button>
+                                    </form>
+                                @else
+                                    <span class="text-sm text-zinc-500">Zmiany możliwe do {{ config('warsztat.limit_zmian_godzin') }} godz. przed wizytą</span>
+                                @endif
                                 <a href="{{ route('klient.reservations.show', $r) }}" class="text-sm font-semibold text-orange-500 hover:text-orange-400">Szczegóły →</a>
                             </div>
                         </div>

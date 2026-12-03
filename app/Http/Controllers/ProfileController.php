@@ -1,10 +1,10 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Support\Walidacja;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 
 class ProfileController extends Controller
 {
@@ -24,12 +24,14 @@ class ProfileController extends Controller
             ]);
         }
 
+        $request->merge(['telefon' => Walidacja::normalizujTelefon($request->input('telefon'))]);
+
         $data = $request->validate([
-            'imie' => ['required', 'string', 'max:50'],
-            'nazwisko' => ['required', 'string', 'max:50'],
+            'imie' => ['required', ...Walidacja::imie()],
+            'nazwisko' => ['required', ...Walidacja::imie()],
             'email' => ['required', 'email', 'max:100', Rule::unique('uzytkownicy', 'email')->ignore($user->id_uzytkownika, 'id_uzytkownika')],
-            'telefon' => ['nullable', 'string', 'max:15'],
-        ]);
+            'telefon' => ['nullable', ...Walidacja::telefon()],
+        ], Walidacja::komunikaty(), Walidacja::atrybuty());
 
         $emailZmieniony = $data['email'] !== $user->email;
 
@@ -54,7 +56,7 @@ class ProfileController extends Controller
     {
         $request->validate([
             'current_password' => ['required'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'password' => ['required', 'confirmed', Walidacja::haslo()],
         ]);
 
         $user = auth()->user();

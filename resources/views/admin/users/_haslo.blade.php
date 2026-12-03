@@ -18,7 +18,7 @@
                 @csrf
                 @method('PUT')
                 <p class="text-xs text-zinc-400">Gdy link z maila nie dociera. Przekaż hasło użytkownikowi i poproś, żeby od razu zmienił je w profilu.</p>
-                <input type="password" name="nowe_haslo" placeholder="Nowe hasło (min. 8 znaków)" autocomplete="new-password" required
+                <input type="password" name="nowe_haslo" placeholder="Nowe hasło (min. 8 znaków, litera i cyfra)" autocomplete="new-password" required
                        class="w-full h-[40px] px-3 bg-[#15161A] border border-zinc-700 text-zinc-100 text-sm placeholder-zinc-500 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
                 <input type="password" name="nowe_haslo_confirmation" placeholder="Powtórz hasło" autocomplete="new-password" required
                        class="w-full h-[40px] px-3 bg-[#15161A] border border-zinc-700 text-zinc-100 text-sm placeholder-zinc-500 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">

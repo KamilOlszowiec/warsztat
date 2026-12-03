@@ -6,12 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Specjalizacja;
 use App\Models\Usluga;
 use App\Models\Uzytkownik;
+use App\Support\Walidacja;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password as ResetHasla;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
@@ -53,10 +53,12 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        $request->merge(['telefon' => Walidacja::normalizujTelefon($request->input('telefon'))]);
+
         $data = $request->validate($this->reguly() + [
             'email'    => ['required', 'email', 'max:100', 'unique:uzytkownicy,email'],
-            'password' => ['required', 'confirmed', Password::min(8)],
-        ]);
+            'password' => ['required', 'confirmed', Walidacja::haslo()],
+        ], Walidacja::komunikaty(), Walidacja::atrybuty());
 
         $user = Uzytkownik::create([
             'imie'              => $data['imie'],
@@ -124,9 +126,11 @@ class UserController extends Controller
                 ->withErrors(['error' => 'Dane klienta zmienia klient w swoim panelu.']);
         }
 
+        $request->merge(['telefon' => Walidacja::normalizujTelefon($request->input('telefon'))]);
+
         $data = $request->validate($this->reguly() + [
             'email' => ['required', 'email', 'max:100', Rule::unique('uzytkownicy', 'email')->ignore($user->id_uzytkownika, 'id_uzytkownika')],
-        ]);
+        ], Walidacja::komunikaty(), Walidacja::atrybuty());
 
         if (auth()->id() === $user->id_uzytkownika && $data['rola'] !== 'administrator') {
             return back()->withErrors(['rola' => 'Nie możesz odebrać samemu sobie uprawnień administratora.'])->withInput();
@@ -185,7 +189,7 @@ class UserController extends Controller
     public function ustawHaslo(Request $request, Uzytkownik $user)
     {
         $data = $request->validate([
-            'nowe_haslo' => ['required', 'confirmed', Password::min(8)],
+            'nowe_haslo' => ['required', 'confirmed', Walidacja::haslo()],
         ], [], [
             'nowe_haslo' => 'nowe hasło',
         ]);
@@ -209,9 +213,9 @@ class UserController extends Controller
     private function reguly(): array
     {
         return [
-            'imie'            => ['required', 'string', 'max:50'],
-            'nazwisko'        => ['required', 'string', 'max:50'],
-            'telefon'         => ['nullable', 'string', 'max:15'],
+            'imie'            => ['required', ...Walidacja::imie()],
+            'nazwisko'        => ['required', ...Walidacja::imie()],
+            'telefon'         => ['nullable', ...Walidacja::telefon()],
             'rola'            => ['required', Rule::in(['pracownik', 'administrator'])],
             'specjalizacje'   => ['nullable', 'array'],
             'specjalizacje.*' => ['integer', 'exists:specjalizacje,id_specjalizacji'],

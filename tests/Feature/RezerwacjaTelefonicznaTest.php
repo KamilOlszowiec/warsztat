@@ -34,7 +34,7 @@ class RezerwacjaTelefonicznaTest extends TestCase
             'pojazd_tryb'         => 'nowy',
             'marka'               => 'Skoda',
             'model'               => 'Octavia',
-            'numer_rejestracyjny' => 'LU 98765',
+            'numer_rejestracyjny' => 'LU98765',
         ], $zmiany);
     }
 
@@ -69,7 +69,7 @@ class RezerwacjaTelefonicznaTest extends TestCase
             ->assertSessionHasErrors('godzina');
 
         $this->assertDatabaseMissing('uzytkownicy', ['telefon' => '511222333']);
-        $this->assertDatabaseMissing('pojazdy', ['numer_rejestracyjny' => 'LU 98765']);
+        $this->assertDatabaseMissing('pojazdy', ['numer_rejestracyjny' => 'LU98765']);
     }
 
     public function test_nie_mozna_dodac_drugiego_klienta_z_tym_samym_telefonem(): void
@@ -77,8 +77,10 @@ class RezerwacjaTelefonicznaTest extends TestCase
         $pracownik = $this->mechanik();
         $this->uzytkownik('klient', ['telefon' => '511222333']);
 
+        // Numer wpisany ze spacjami to ten sam numer co zapisany w bazie
         $this->actingAs($pracownik)
-            ->post(route('pracownik.reservations.nowa.store'), $this->daneNowegoKlienta($this->usluga(null)->id_uslugi, '10:00'))
+            ->post(route('pracownik.reservations.nowa.store'), $this->daneNowegoKlienta(
+                $this->usluga(null)->id_uslugi, '10:00', ['telefon' => '511 222 333']))
             ->assertSessionHasErrors('telefon');
     }
 

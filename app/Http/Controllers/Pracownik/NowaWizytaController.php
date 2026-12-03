@@ -2,6 +2,8 @@
 namespace App\Http\Controllers\Pracownik;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PojazdRequest;
+use App\Support\Walidacja;
 use App\Models\Pojazd;
 use App\Models\Usluga;
 use App\Models\Uzytkownik;
@@ -117,6 +119,13 @@ class NowaWizytaController extends Controller
 
     public function store(Request $request)
     {
+        // Ten sam zapis telefonu, numeru rejestracyjnego i VIN co w pozostałych formularzach
+        $request->merge([
+            'telefon'             => Walidacja::normalizujTelefon($request->input('telefon')),
+            'numer_rejestracyjny' => PojazdRequest::normalizuj($request->input('numer_rejestracyjny')),
+            'vin'                 => PojazdRequest::normalizuj($request->input('vin')),
+        ]);
+
         $dane = $request->validate([
             'uslugi'       => ['required', 'array', 'min:1'],
             'uslugi.*'     => ['integer', 'distinct', Rule::exists('uslugi', 'id_uslugi')->where('czy_aktywna', true)],
@@ -127,9 +136,9 @@ class NowaWizytaController extends Controller
             'klient_tryb'  => ['required', Rule::in(['istniejacy', 'nowy'])],
             'id_klienta'   => ['required_if:klient_tryb,istniejacy', 'nullable',
                                Rule::exists('uzytkownicy', 'id_uzytkownika')->where('rola', 'klient')],
-            'imie'         => ['required_if:klient_tryb,nowy', 'nullable', 'string', 'max:50'],
-            'nazwisko'     => ['required_if:klient_tryb,nowy', 'nullable', 'string', 'max:50'],
-            'telefon'      => ['required_if:klient_tryb,nowy', 'nullable', 'string', 'max:15',
+            'imie'         => ['required_if:klient_tryb,nowy', 'nullable', ...Walidacja::imie()],
+            'nazwisko'     => ['required_if:klient_tryb,nowy', 'nullable', ...Walidacja::imie()],
+            'telefon'      => ['required_if:klient_tryb,nowy', 'nullable', ...Walidacja::telefon(),
                                Rule::unique('uzytkownicy', 'telefon')->where('rola', 'klient')],
             'email'        => ['nullable', 'email', 'max:100', 'unique:uzytkownicy,email'],
 
@@ -137,9 +146,9 @@ class NowaWizytaController extends Controller
             'id_pojazdu'          => ['required_if:pojazd_tryb,istniejacy', 'nullable', 'integer'],
             'marka'               => ['required_if:pojazd_tryb,nowy', 'nullable', 'string', 'max:50'],
             'model'               => ['required_if:pojazd_tryb,nowy', 'nullable', 'string', 'max:50'],
-            'numer_rejestracyjny' => ['required_if:pojazd_tryb,nowy', 'nullable', 'string', 'max:15', 'unique:pojazdy,numer_rejestracyjny'],
+            'numer_rejestracyjny' => ['required_if:pojazd_tryb,nowy', 'nullable', 'regex:/^[A-Z0-9]{4,10}$/', 'unique:pojazdy,numer_rejestracyjny'],
             'rok_produkcji'       => ['nullable', 'digits:4', 'integer', 'min:1950', 'max:' . (date('Y') + 1)],
-            'vin'                 => ['nullable', 'string', 'size:17', 'unique:pojazdy,vin'],
+            'vin'                 => ['nullable', 'regex:/^[A-HJ-NPR-Z0-9]{17}$/', 'unique:pojazdy,vin'],
 
             'uwagi'        => ['nullable', 'string', 'max:500'],
         ], [
@@ -149,9 +158,11 @@ class NowaWizytaController extends Controller
             'telefon.unique'         => 'Klient z tym numerem telefonu już istnieje – wyszukaj go na liście.',
             'email.unique'           => 'Ten adres e-mail jest już przypisany do innego konta.',
             'id_pojazdu.required_if' => 'Wybierz pojazd klienta albo dodaj nowy.',
+            'numer_rejestracyjny.regex'  => 'Numer rejestracyjny może zawierać tylko litery i cyfry (od 4 do 10 znaków).',
+            'vin.regex'              => 'VIN musi mieć 17 znaków – cyfry i litery bez I, O oraz Q.',
             'numer_rejestracyjny.unique' => 'Pojazd z tym numerem rejestracyjnym jest już w systemie – wyszukaj klienta po numerze.',
             'vin.unique'             => 'Pojazd z tym numerem VIN jest już w systemie – wyszukaj klienta po numerze rejestracyjnym.',
-        ], [
+        ] + Walidacja::komunikaty(), [
             'imie' => 'imię', 'telefon' => 'telefon', 'marka' => 'marka', 'model' => 'model',
             'numer_rejestracyjny' => 'numer rejestracyjny', 'rok_produkcji' => 'rok produkcji',
         ]);
@@ -199,9 +210,9 @@ class NowaWizytaController extends Controller
                         'id_uzytkownika'      => $klient->id_uzytkownika,
                         'marka'               => $dane['marka'],
                         'model'               => $dane['model'],
-                        'numer_rejestracyjny' => mb_strtoupper(trim($dane['numer_rejestracyjny']), 'UTF-8'),
+                        'numer_rejestracyjny' => $dane['numer_rejestracyjny'],
                         'rok_produkcji'       => $dane['rok_produkcji'] ?? null,
-                        'vin'                 => isset($dane['vin']) ? mb_strtoupper($dane['vin'], 'UTF-8') : null,
+                        'vin'                 => $dane['vin'] ?? null,
                     ]);
                 } else {
                     $pojazd = Pojazd::where('id_pojazdu', $dane['id_pojazdu'])

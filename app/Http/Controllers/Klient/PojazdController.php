@@ -2,9 +2,8 @@
 namespace App\Http\Controllers\Klient;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PojazdRequest;
 use App\Models\Pojazd;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class PojazdController extends Controller
 {
@@ -26,19 +25,9 @@ class PojazdController extends Controller
         return view('klient.vehicles.create');
     }
 
-    public function store(Request $request)
+    public function store(PojazdRequest $request)
     {
-        $data = $request->validate([
-            'marka' => ['required', 'string', 'max:50'],
-            'model' => ['required', 'string', 'max:50'],
-            'rok_produkcji' => ['nullable', 'digits:4', 'integer', 'min:1950', 'max:' . (date('Y') + 1)],
-            'numer_rejestracyjny' => ['required', 'string', 'max:15', 'unique:pojazdy,numer_rejestracyjny'],
-            'vin' => ['nullable', 'string', 'size:17', 'unique:pojazdy,vin'],
-        ]);
-
-        $data['id_uzytkownika'] = auth()->id();
-
-        Pojazd::create($data);
+        Pojazd::create($request->validated() + ['id_uzytkownika' => auth()->id()]);
 
         return redirect()->route('klient.vehicles.index')->with('status', 'Pojazd został dodany.');
     }
@@ -61,19 +50,10 @@ class PojazdController extends Controller
         return view('klient.vehicles.edit', ['pojazd' => $vehicle]);
     }
 
-    public function update(Request $request, Pojazd $vehicle)
+    // Właściciela pojazdu sprawdza PojazdRequest::authorize()
+    public function update(PojazdRequest $request, Pojazd $vehicle)
     {
-        $this->authorizeOwnership($vehicle);
-
-        $data = $request->validate([
-            'marka' => ['required', 'string', 'max:50'],
-            'model' => ['required', 'string', 'max:50'],
-            'rok_produkcji' => ['nullable', 'digits:4', 'integer', 'min:1950', 'max:' . (date('Y') + 1)],
-            'numer_rejestracyjny' => ['required', 'string', 'max:15', Rule::unique('pojazdy', 'numer_rejestracyjny')->ignore($vehicle->id_pojazdu, 'id_pojazdu')],
-            'vin' => ['nullable', 'string', 'size:17', Rule::unique('pojazdy', 'vin')->ignore($vehicle->id_pojazdu, 'id_pojazdu')],
-        ]);
-
-        $vehicle->update($data);
+        $vehicle->update($request->validated());
 
         return redirect()->route('klient.vehicles.index')->with('status', 'Dane pojazdu zaktualizowane.');
     }

@@ -172,8 +172,8 @@ class RezerwacjaController extends Controller
             return back()->withErrors(['error' => 'Tej rezerwacji nie można już anulować.']);
         }
 
-        if ($reservation->termin_rozpoczecia->isPast()) {
-            return back()->withErrors(['error' => 'Nie można anulować rezerwacji, która już się rozpoczęła.']);
+        if (!$reservation->klientMozeZmienic()) {
+            return back()->withErrors(['error' => 'Wizytę można anulować lub przełożyć najpóźniej ' . config('warsztat.limit_zmian_godzin') . ' godz. przed jej rozpoczęciem. W pilnej sprawie skontaktuj się z warsztatem.']);
         }
 
         $reservation->update(['status' => 'anulowana']);
@@ -256,16 +256,15 @@ class RezerwacjaController extends Controller
             ->with('status', 'Termin został zmieniony. Rezerwacja czeka na ponowne potwierdzenie warsztatu.');
     }
 
-    // Zmienić termin można tylko we własnej rezerwacji która jeszcze się nie rozpoczęła
+    // Zmienić termin można tylko we własnej, aktywnej rezerwacji i nie później niż limit przed wizytą
     private function sprawdzMozliwoscZmiany(Rezerwacja $reservation): void
     {
         if ($reservation->id_klienta !== auth()->id()) {
             abort(403);
         }
 
-        if (!in_array($reservation->status, StatusRezerwacji::aktywne())
-            || !$reservation->termin_rozpoczecia->isFuture()) {
-            abort(403, 'Terminu tej rezerwacji nie można już zmienić.');
+        if (!$reservation->klientMozeZmienic()) {
+            abort(403, 'Wizytę można anulować lub przełożyć najpóźniej ' . config('warsztat.limit_zmian_godzin') . ' godz. przed jej rozpoczęciem. W pilnej sprawie skontaktuj się z warsztatem.');
         }
     }
 }

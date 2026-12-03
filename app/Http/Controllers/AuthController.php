@@ -2,13 +2,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Uzytkownik;
+use App\Support\Walidacja;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
@@ -19,13 +19,15 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
+        $request->merge(['telefon' => Walidacja::normalizujTelefon($request->input('telefon'))]);
+
         $data = $request->validate([
-            'imie' => ['required', 'string', 'max:50'],
-            'nazwisko' => ['required', 'string', 'max:50'],
+            'imie' => ['required', ...Walidacja::imie()],
+            'nazwisko' => ['required', ...Walidacja::imie()],
             'email' => ['required', 'email', 'max:100', 'unique:uzytkownicy,email'],
-            'telefon' => ['nullable', 'string', 'max:15'],
-            'password' => ['required', 'confirmed', Password::min(8)],
-        ]);
+            'telefon' => ['nullable', ...Walidacja::telefon()],
+            'password' => ['required', 'confirmed', Walidacja::haslo()],
+        ], Walidacja::komunikaty(), Walidacja::atrybuty());
 
         $uzytkownik = Uzytkownik::create([
             'imie' => $data['imie'],

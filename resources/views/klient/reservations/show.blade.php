@@ -11,7 +11,8 @@
         'zakończona'   => 'Wizyta została zakończona.',
     ];
     $r = $rezerwacja;
-    $moznaAnulowac = in_array($r->status, ['oczekująca', 'zatwierdzona']) && $r->termin_rozpoczecia->isFuture();
+    $moznaAnulowac = $r->klientMozeZmienic();
+    $poLimicie = !$moznaAnulowac && in_array($r->status, ['oczekująca', 'zatwierdzona']) && $r->termin_rozpoczecia->isFuture();
 @endphp
 
 <div class="max-w-4xl">
@@ -50,6 +51,10 @@
                         Anuluj rezerwację
                     </button>
                 </form>
+            @elseif ($poLimicie)
+                <p class="self-center text-sm text-zinc-400 max-w-xs">
+                    Zmiana terminu i anulowanie są możliwe najpóźniej {{ config('warsztat.limit_zmian_godzin') }} godz. przed wizytą. W pilnej sprawie skontaktuj się z warsztatem.
+                </p>
             @endif
         </div>
     </div>

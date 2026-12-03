@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\TworzyDaneWarsztatu;
 use Tests\TestCase;
@@ -85,5 +86,26 @@ class UprawnieniaTest extends TestCase
     {
         $this->get(route('pracownik.reservations.plan'))
             ->assertRedirect(route('login'));
+    }
+
+    public function test_klient_anuluje_wizyte_najpozniej_dwie_godziny_przed(): void
+    {
+        $this->mechanik();
+        $klient = $this->uzytkownik('klient');
+        $rezerwacja = $this->rezerwacja($klient, $this->pojazd($klient), [$this->usluga(null, 60)], '09:00');
+
+        // godzina przed wizytą – za późno, status bez zmian
+        $this->travelTo(Carbon::parse($this->dzien . ' 08:00'));
+        $this->actingAs($klient)
+            ->post(route('klient.reservations.cancel', $rezerwacja))
+            ->assertSessionHasErrors('error');
+        $this->assertSame('oczekująca', $rezerwacja->fresh()->status);
+
+        // trzy godziny przed wizytą – anulowanie działa
+        $this->travelTo(Carbon::parse($this->dzien . ' 06:00'));
+        $this->actingAs($klient)
+            ->post(route('klient.reservations.cancel', $rezerwacja))
+            ->assertSessionHasNoErrors();
+        $this->assertSame('anulowana', $rezerwacja->fresh()->status);
     }
 }

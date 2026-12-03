@@ -100,7 +100,7 @@ class UslugaController extends Controller
     {
         return [
             'nazwa' => ['required', 'string', 'max:100'],
-            'opis' => ['nullable', 'string'],
+            'opis' => ['nullable', 'string', 'max:1000'],
             'cena' => ['required', 'numeric', 'min:0'],
             'czas_trwania' => ['required', 'integer', 'min:30', 'max:480', function ($attribute, $value, $fail) {
                 if ($value % 30 !== 0) {

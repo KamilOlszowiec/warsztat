@@ -75,6 +75,13 @@ class Rezerwacja extends Model
             || (int) $this->id_mechanika === (int) $uzytkownik->id_uzytkownika;
     }
 
+    // Klient może anulować lub przełożyć aktywną wizytę najpóźniej na kilka godzin przed jej rozpoczęciem
+    public function klientMozeZmienic(): bool
+    {
+        return in_array($this->status, StatusRezerwacji::aktywne())
+            && $this->termin_rozpoczecia->gt(now()->addHours(config('warsztat.limit_zmian_godzin')));
+    }
+
     public function statusEnum(): StatusRezerwacji
     {
         return StatusRezerwacji::from($this->status);

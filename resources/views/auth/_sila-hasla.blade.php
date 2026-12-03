@@ -4,7 +4,7 @@
             <span class="sila-pasek h-1 bg-zinc-800" style="border-radius: 2px;"></span>
         @endfor
     </span>
-    <span id="sila-opis" class="text-xs text-zinc-500 whitespace-nowrap">minimum 8 znaków</span>
+    <span id="sila-opis" class="text-xs text-zinc-500 whitespace-nowrap">min. 8 znaków, litera i cyfra</span>
 </div>
 <p id="zgodnosc-opis" class="hidden text-xs mt-1.5"></p>
 
@@ -29,15 +29,19 @@
 
     function odswiez() {
         const h = pole.value;
-        let kolor = 'bg-zinc-800', tekst = 'minimum 8 znaków', klasaTekstu = 'text-zinc-500', ile = 0;
+        let kolor = 'bg-zinc-800', tekst = 'min. 8 znaków, litera i cyfra', klasaTekstu = 'text-zinc-500', ile = 0;
 
         if (h.length > 0 && h.length < MIN) {
             const brak = MIN - h.length;
             ile = 1; kolor = 'bg-yellow-400'; klasaTekstu = 'text-yellow-400';
             tekst = 'jeszcze ' + brak + ' ' + (brak === 1 ? 'znak' : (brak < 5 ? 'znaki' : 'znaków')) + ' – minimum to 8';
+        } else if (h.length >= MIN && (!/\p{L}/u.test(h) || !/\d/.test(h))) {
+            // te same wymagania co na serwerze: co najmniej jedna litera i jedna cyfra
+            ile = 1; kolor = 'bg-yellow-400'; klasaTekstu = 'text-yellow-400';
+            tekst = /\d/.test(h) ? 'dodaj co najmniej jedną literę' : 'dodaj co najmniej jedną cyfrę';
         } else if (h.length >= MIN) {
             ile = Math.max(1, ocen(h));
-            if (ile <= 1)      { kolor = 'bg-yellow-400'; klasaTekstu = 'text-yellow-400'; tekst = 'słabe – dodaj cyfrę lub wielką literę'; }
+            if (ile <= 1)      { kolor = 'bg-yellow-400'; klasaTekstu = 'text-yellow-400'; tekst = 'słabe – dodaj wielką literę lub znak specjalny'; }
             else if (ile === 2) { kolor = 'bg-orange-500'; klasaTekstu = 'text-orange-400'; tekst = 'średnie'; }
             else               { kolor = 'bg-green-400';  klasaTekstu = 'text-green-400';  tekst = 'mocne'; }
         }
