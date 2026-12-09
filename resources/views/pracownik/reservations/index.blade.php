@@ -20,7 +20,7 @@
     <div class="flex gap-2 mb-4 flex-wrap">
         @foreach ($filtry as $key => $label)
             <a href="{{ route('pracownik.reservations.index', ['status' => $key]) }}"
-               class="inline-flex items-center gap-2 text-sm font-medium px-3 py-1.5 transition {{ $status === $key ? 'bg-orange-600 text-white' : 'bg-[#1F2128] text-zinc-400 hover:text-zinc-200' }}"
+               class="inline-flex items-center gap-2 text-sm font-medium px-3 py-1.5 transition {{ $status === $key ? 'bg-orange-600 text-white' : 'bg-karta text-zinc-400 hover:text-zinc-200' }}"
                style="border-radius: 2px;">
                 {{ $label }}
                 @if ($key === 'zalegle' && $liczbaZaleglych > 0)
@@ -37,7 +37,7 @@
         </p>
     @endif
 
-    <div class="relative bg-[#1F2128] border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
+    <div class="relative bg-karta border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
         <table class="w-full text-sm">
             <thead>
                 <tr class="border-b border-zinc-800 text-left">
@@ -51,7 +51,7 @@
             </thead>
             <tbody>
                 @forelse ($rezerwacje as $r)
-                    <tr class="border-b border-zinc-800/50 hover:bg-white/[0.02]">
+                    <tr class="border-b border-zinc-800/50 hover:bg-nakladka">
                         <td class="px-4 py-3 text-zinc-200">{{ $r->klient->imie }} {{ $r->klient->nazwisko }}</td>
                         <td class="px-4 py-3 text-zinc-400">{{ $r->pojazd->marka }} {{ $r->pojazd->model }} ({{ $r->pojazd->numer_rejestracyjny }})</td>
                         <td class="px-4 py-3 text-zinc-400">
@@ -93,20 +93,20 @@
                                     </button>
                                     @if ($r->termin_rozpoczecia->isFuture())
                                         @if ($czyAdmin)
-                                            <a href="{{ route('pracownik.reservations.przydzial', $r) }}" class="text-zinc-300 hover:text-white">Mechanik</a>
+                                            <a href="{{ route('pracownik.reservations.przydzial', $r) }}" class="text-zinc-300 hover:text-zinc-50">Mechanik</a>
                                         @endif
                                         <a href="{{ route('pracownik.reservations.edit-termin', $r) }}" class="text-orange-500 hover:text-orange-400">Zmień termin</a>
                                     @endif
                                 </div>
 
                                 <div id="reject-modal-{{ $r->id_rezerwacji }}" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4">
-                                    <div class="bg-[#1F2128] border border-zinc-800 p-6 max-w-sm w-full" style="border-radius: 2px;">
+                                    <div class="bg-karta border border-zinc-800 p-6 max-w-sm w-full" style="border-radius: 2px;">
                                         <p class="text-zinc-200 font-semibold mb-3 text-left">Odrzuć rezerwację</p>
                                         <form method="POST" action="{{ route('pracownik.reservations.reject', $r) }}" class="text-left">
                                             @csrf
                                             <label class="block text-xs font-mono text-zinc-400 mb-1.5">POWÓD (OPCJONALNIE – TRAFI DO MAILA DO KLIENTA)</label>
                                             <textarea name="powod" rows="3"
-                                                class="w-full bg-[#15161A] border border-zinc-700 text-zinc-100 px-3 py-2.5 mb-4 focus:outline-none focus:border-orange-600"
+                                                class="w-full bg-tlo border border-zinc-700 text-zinc-100 px-3 py-2.5 mb-4 focus:outline-none focus:border-orange-600"
                                                 style="border-radius: 2px;" placeholder="np. brak części, zły termin dla warsztatu"></textarea>
                                             <div class="flex gap-3">
                                                 <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 transition" style="border-radius: 2px;">
@@ -124,7 +124,7 @@
                             @elseif ($r->status === 'zatwierdzona')
                                 <div class="inline-flex gap-3">
                                     @if ($r->termin_rozpoczecia->isFuture() && $czyAdmin)
-                                        <a href="{{ route('pracownik.reservations.przydzial', $r) }}" class="text-zinc-300 hover:text-white">Mechanik</a>
+                                        <a href="{{ route('pracownik.reservations.przydzial', $r) }}" class="text-zinc-300 hover:text-zinc-50">Mechanik</a>
                                     @endif
                                     @if ($r->termin_rozpoczecia->isFuture())
                                         <a href="{{ route('pracownik.reservations.edit-termin', $r) }}" class="text-orange-500 hover:text-orange-400">Zmień termin</a>
@@ -132,7 +132,7 @@
                                     <a href="{{ route('pracownik.reservations.protokol', $r) }}" class="text-blue-500 hover:text-blue-400">Zakończ</a>
                                 </div>
                             @elseif ($r->status === 'zakończona' && $r->mozeEdytowacProtokol($uzytkownik))
-                                <a href="{{ route('pracownik.reservations.protokol', $r) }}" class="text-zinc-300 hover:text-white">Popraw protokół</a>
+                                <a href="{{ route('pracownik.reservations.protokol', $r) }}" class="text-zinc-300 hover:text-zinc-50">Popraw protokół</a>
                             @endif
                             @if ($czyAdmin)
                                 <form method="POST" action="{{ route('admin.reservations.destroy', $r) }}" class="inline ml-3"

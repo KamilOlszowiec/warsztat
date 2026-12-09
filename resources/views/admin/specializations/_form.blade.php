@@ -6,7 +6,7 @@
 <div>
     <label class="block text-xs font-mono text-zinc-400 mb-1.5">NAZWA SPECJALIZACJI</label>
     <input type="text" name="nazwa" value="{{ old('nazwa', $sp->nazwa ?? '') }}" placeholder="np. Geometria kół"
-        class="w-full bg-[#15161A] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
+        class="w-full bg-tlo border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
     @error('nazwa') <p class="text-sm text-red-500 mt-1">{{ $message }}</p> @enderror
 </div>
 

@@ -2,7 +2,7 @@
 @section('title', 'Logowanie')
 
 @section('content')
-@php $pole = 'w-full h-[46px] px-3.5 bg-[#1F2128] border border-zinc-700 text-zinc-50 text-[15px] placeholder-zinc-500 focus:outline-none focus:border-orange-600'; @endphp
+@php $pole = 'w-full h-[46px] px-3.5 bg-karta border border-zinc-700 text-zinc-50 text-[15px] placeholder-zinc-500 focus:outline-none focus:border-orange-600'; @endphp
 
 <h1 class="text-[26px] font-bold text-zinc-50 mb-1.5">Zaloguj się</h1>
 <p class="text-sm text-zinc-400 mb-7">Witaj ponownie! Wpisz dane swojego konta.</p>

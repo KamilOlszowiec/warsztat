@@ -8,7 +8,7 @@
     for ($m = 5 * 60; $m <= 22 * 60; $m += 30) {
         $opcje[] = sprintf('%02d:%02d', intdiv($m, 60), $m % 60);
     }
-    $pole = 'h-9 px-2 bg-[#15161A] border border-zinc-700 text-zinc-100 text-sm font-mono focus:outline-none focus:border-orange-600';
+    $pole = 'h-9 px-2 bg-tlo border border-zinc-700 text-zinc-100 text-sm font-mono focus:outline-none focus:border-orange-600';
 @endphp
 
 <div class="max-w-4xl space-y-5">
@@ -34,7 +34,7 @@
             </div>
         @endif
 
-        <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;" aria-label="Godziny w dniach tygodnia">
+        <section class="bg-karta border border-zinc-800" style="border-radius: 2px;" aria-label="Godziny w dniach tygodnia">
             <div class="hidden md:grid grid-cols-[170px_220px_1fr] items-center px-5 py-2.5 border-b border-zinc-800">
                 <span></span><span></span>
                 <div class="relative h-3.5 text-[10px] font-mono text-zinc-500">
@@ -80,7 +80,7 @@
                     </div>
 
                     {{-- Pasek na osi 6:00–20:00 --}}
-                    <div class="hidden md:block relative h-[22px]" style="background: repeating-linear-gradient(to right, #27272A 0 1px, transparent 1px 7.142857%); border-radius: 2px;">
+                    <div class="hidden md:block relative h-[22px]" style="background: repeating-linear-gradient(to right, var(--color-zinc-800) 0 1px, transparent 1px 7.142857%); border-radius: 2px;">
                         <span class="pasek absolute top-[3px] bottom-[3px] bg-orange-600/50 border border-orange-600" style="border-radius: 2px;"></span>
                     </div>
                 </div>
@@ -88,7 +88,7 @@
         </section>
     </form>
 
-    <div class="flex gap-3 items-start px-4 py-3.5 bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+    <div class="flex gap-3 items-start px-4 py-3.5 bg-karta border border-zinc-800" style="border-radius: 2px;">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-400 shrink-0 mt-0.5">
             <circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path>
         </svg>

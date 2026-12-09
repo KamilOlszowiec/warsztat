@@ -16,17 +16,17 @@
     </div>
 
     <form id="form-dnia-wolnego" method="POST" action="{{ route('admin.days-off.store') }}"
-          class="bg-[#1F2128] border border-zinc-800 p-5 flex flex-wrap items-end gap-3" style="border-radius: 2px;">
+          class="bg-karta border border-zinc-800 p-5 flex flex-wrap items-end gap-3" style="border-radius: 2px;">
         @csrf
         <label class="w-[180px]">
             <span class="block mb-1.5 text-[11px] font-mono text-zinc-400">DATA</span>
             <input type="date" id="pole-data" name="data" min="{{ now()->format('Y-m-d') }}" value="{{ old('data') }}" required
-                class="w-full h-[42px] px-2.5 bg-[#15161A] border border-zinc-700 text-zinc-100 text-sm focus:outline-none focus:border-orange-600 [color-scheme:dark]" style="border-radius: 2px;">
+                class="w-full h-[42px] px-2.5 bg-tlo border border-zinc-700 text-zinc-100 text-sm focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
         </label>
         <label class="flex-1 min-w-[220px]">
             <span class="block mb-1.5 text-[11px] font-mono text-zinc-400">OPIS (OPCJONALNIE)</span>
             <input type="text" name="opis" value="{{ old('opis') }}" maxlength="100" placeholder="np. Wigilia, inwentaryzacja, szkolenie zespołu"
-                class="w-full h-[42px] px-3 bg-[#15161A] border border-zinc-700 text-zinc-100 text-sm placeholder-zinc-500 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
+                class="w-full h-[42px] px-3 bg-tlo border border-zinc-700 text-zinc-100 text-sm placeholder-zinc-500 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
         </label>
         <button type="submit" class="h-[42px] px-5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition" style="border-radius: 2px;">
             + Dodaj dzień wolny
@@ -36,7 +36,7 @@
         @error('opis') <p class="w-full text-sm text-red-400">{{ $message }}</p> @enderror
     </form>
 
-    <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;" aria-label="Zaplanowane dni wolne">
+    <section class="bg-karta border border-zinc-800" style="border-radius: 2px;" aria-label="Zaplanowane dni wolne">
         <div class="flex items-baseline justify-between px-5 py-4 border-b border-zinc-800">
             <h2 class="text-[15px] font-semibold text-zinc-50">Zaplanowane</h2>
             <span class="text-[11px] font-mono text-zinc-400">{{ $dniWolne->count() }} {{ $dniWolne->count() === 1 ? 'DZIEŃ' : 'DNI' }}</span>
@@ -48,7 +48,7 @@
                 $kiedy = $za === 0 ? 'dziś' : ($za === 1 ? 'jutro' : "za {$za} dni");
             @endphp
             <div class="flex items-center gap-4 px-5 py-4 {{ $loop->last ? '' : 'border-b border-zinc-800' }}">
-                <div class="w-[58px] shrink-0 text-center py-2 bg-[#18191D] border border-zinc-800" style="border-radius: 2px;">
+                <div class="w-[58px] shrink-0 text-center py-2 bg-karta-2 border border-zinc-800" style="border-radius: 2px;">
                     <p class="text-[10px] font-mono text-zinc-400">{{ $skrotyDni[$d->data->dayOfWeekIso - 1] }}</p>
                     <p class="text-[22px] font-bold text-zinc-50 leading-tight">{{ $d->data->format('d') }}</p>
                     <p class="text-[10px] font-mono text-zinc-400">{{ mb_strtoupper($d->data->translatedFormat('M'), 'UTF-8') }}</p>

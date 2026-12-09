@@ -31,7 +31,7 @@
                 $liczbaUslug = $s->uslugi->count();
                 $brak = $liczbaMech === 0 && $liczbaUslug > 0;
             @endphp
-            <article class="bg-[#1F2128] border {{ $brak ? 'border-red-900' : 'border-zinc-800' }} flex flex-col" style="border-radius: 2px;">
+            <article class="bg-karta border {{ $brak ? 'border-red-900' : 'border-zinc-800' }} flex flex-col" style="border-radius: 2px;">
                 <div class="px-5 py-4 border-b border-zinc-800">
                     <h2 class="font-semibold text-zinc-50">{{ $s->nazwa }}</h2>
                     <p class="text-xs text-zinc-400 mt-0.5">

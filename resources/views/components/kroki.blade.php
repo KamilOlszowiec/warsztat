@@ -6,7 +6,7 @@
         @foreach (array_values($nazwy) as $i => $nazwa)
             @php $nr = $i + 1; @endphp
             <button type="button" data-krok-wskaznik="{{ $nr }}" class="flex flex-col items-center gap-1.5 shrink-0 disabled:cursor-not-allowed">
-                <span class="krok-kolko w-9 h-9 flex items-center justify-center text-sm font-semibold border bg-[#1F2128] border-zinc-700 text-zinc-500" style="border-radius: 50%;">{{ $nr }}</span>
+                <span class="krok-kolko w-9 h-9 flex items-center justify-center text-sm font-semibold border bg-karta border-zinc-700 text-zinc-500" style="border-radius: 50%;">{{ $nr }}</span>
                 <span class="krok-nazwa text-xs text-zinc-500">{{ $nazwa }}</span>
             </button>
             @if ($nr < count($nazwy))

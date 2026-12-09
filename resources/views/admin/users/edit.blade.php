@@ -28,7 +28,7 @@
         </div>
         <div class="flex gap-2.5">
             <a href="{{ route('admin.users.index') }}"
-               class="inline-flex items-center min-h-[44px] px-4 border border-zinc-700 text-zinc-300 hover:text-white text-sm font-medium" style="border-radius: 2px;">Anuluj</a>
+               class="inline-flex items-center min-h-[44px] px-4 border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-sm font-medium" style="border-radius: 2px;">Anuluj</a>
             <button type="submit" form="form-uzytkownika"
                     class="min-h-[44px] px-5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition" style="border-radius: 2px;">Zapisz zmiany</button>
         </div>
@@ -45,7 +45,7 @@
         <div class="flex-[1_1_280px] min-w-0 space-y-5">
 
             @if ($statystyki)
-                <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+                <section class="bg-karta border border-zinc-800" style="border-radius: 2px;">
                     <div class="flex items-baseline justify-between px-5 py-4 border-b border-zinc-800">
                         <h2 class="text-[15px] font-semibold text-zinc-50">Ten tydzień</h2>
                         <a href="{{ route('admin.shifts.index') }}" class="text-[13px] text-orange-500 hover:text-orange-400">Grafik →</a>
@@ -81,7 +81,7 @@
             @include('admin.users._haslo')
 
             @if ($user->id_uzytkownika !== auth()->id())
-                <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+                <section class="bg-karta border border-zinc-800" style="border-radius: 2px;">
                     <h2 class="px-5 py-4 border-b border-zinc-800 text-[15px] font-semibold text-zinc-50">Usunięcie konta</h2>
                     <div class="px-5 py-4">
                         @if ($moznaUsunac)

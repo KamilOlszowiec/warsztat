@@ -57,7 +57,7 @@
             </a>
         </section>
     @elseif ($pojazdy->isEmpty())
-        <section class="bg-[#1F2128] border border-dashed border-zinc-600 p-8 flex flex-wrap items-center gap-6" style="border-radius: 2px;">
+        <section class="bg-karta border border-dashed border-zinc-600 p-8 flex flex-wrap items-center gap-6" style="border-radius: 2px;">
             <div class="w-14 h-14 shrink-0 flex items-center justify-center bg-orange-600/10" style="border-radius: 50%;">
                 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-400">
                     <path d="M5 17h14v-5l-2-5H7l-2 5v5z"></path><path d="M5 12h14"></path><circle cx="8" cy="17" r="2"></circle><circle cx="16" cy="17" r="2"></circle>
@@ -73,7 +73,7 @@
             </a>
         </section>
     @else
-        <section class="bg-[#1F2128] border border-dashed border-zinc-600 p-8 flex flex-wrap items-center gap-6" style="border-radius: 2px;">
+        <section class="bg-karta border border-dashed border-zinc-600 p-8 flex flex-wrap items-center gap-6" style="border-radius: 2px;">
             <div class="w-14 h-14 shrink-0 flex items-center justify-center bg-orange-600/10" style="border-radius: 50%;">
                 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-400">
                     <rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path>
@@ -91,14 +91,14 @@
     @endif
 
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-[#1F2128] border border-zinc-800 p-5 flex flex-col gap-1.5" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 p-5 flex flex-col gap-1.5" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">TWOJE POJAZDY</p>
             <p class="text-3xl font-bold {{ $pojazdy->count() ? 'text-zinc-50' : 'text-zinc-500' }}">{{ $pojazdy->count() }}</p>
             <a href="{{ route('klient.vehicles.index') }}" class="text-sm font-medium text-orange-500 hover:text-orange-400">
                 {{ $pojazdy->count() ? 'Moje pojazdy →' : 'Dodaj pierwszy →' }}
             </a>
         </div>
-        <div class="bg-[#1F2128] border border-zinc-800 p-5 flex flex-col gap-1.5" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 p-5 flex flex-col gap-1.5" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">AKTYWNE REZERWACJE</p>
             <p class="text-3xl font-bold {{ $liczbaAktywnych ? 'text-zinc-50' : 'text-zinc-500' }}">{{ $liczbaAktywnych }}</p>
             @if ($liczbaOczekujacych)
@@ -107,7 +107,7 @@
                 <p class="text-sm text-zinc-400">{{ $liczbaAktywnych ? 'wszystkie potwierdzone' : 'brak zaplanowanych wizyt' }}</p>
             @endif
         </div>
-        <div class="bg-[#1F2128] border border-zinc-800 p-5 flex flex-col gap-1.5" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 p-5 flex flex-col gap-1.5" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">HISTORIA WIZYT</p>
             <p class="text-3xl font-bold {{ $liczbaZakonczonych ? 'text-zinc-50' : 'text-zinc-500' }}">{{ $liczbaZakonczonych }}</p>
             <p class="text-sm text-zinc-400">
@@ -118,7 +118,7 @@
 
     <div class="flex flex-wrap items-start gap-6">
 
-        <section class="flex-[2_1_480px] min-w-0 bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+        <section class="flex-[2_1_480px] min-w-0 bg-karta border border-zinc-800" style="border-radius: 2px;">
             <div class="flex items-baseline justify-between gap-3 px-5 py-4 border-b border-zinc-800">
                 <h2 class="font-semibold text-zinc-50">Rezerwacje</h2>
                 <span class="text-[11px] font-mono text-zinc-400">NADCHODZĄCE I OSTATNIE</span>
@@ -133,7 +133,7 @@
                     $przeszla = $r->termin_rozpoczecia->isPast() || !in_array($r->status, ['oczekująca', 'zatwierdzona']);
                 @endphp
                 <a href="{{ route('klient.reservations.show', $r) }}"
-                   class="flex items-center gap-4 px-5 py-4 border-b border-zinc-800 hover:bg-white/[0.02] transition">
+                   class="flex items-center gap-4 px-5 py-4 border-b border-zinc-800 hover:bg-nakladka transition">
                     <div class="w-12 shrink-0 text-center">
                         <p class="text-2xl font-bold leading-none {{ $przeszla ? 'text-zinc-400' : 'text-zinc-50' }}">{{ $r->termin_rozpoczecia->format('d') }}</p>
                         <p class="text-[11px] font-mono text-zinc-400 mt-1">{{ mb_strtoupper($r->termin_rozpoczecia->translatedFormat('M'), 'UTF-8') }}</p>
@@ -165,7 +165,7 @@
             @endif
         </section>
 
-        <section class="flex-[1_1_280px] min-w-0 bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+        <section class="flex-[1_1_280px] min-w-0 bg-karta border border-zinc-800" style="border-radius: 2px;">
             <div class="flex items-baseline justify-between px-5 py-4 border-b border-zinc-800">
                 <h2 class="font-semibold text-zinc-50">Twój garaż</h2>
                 <span class="text-[11px] font-mono text-zinc-400">
@@ -183,8 +183,8 @@
                             <p class="text-sm font-semibold text-zinc-100 truncate">{{ $p->marka }} {{ $p->model }}</p>
                             <div class="flex items-center gap-2 mt-1.5">
                                 <span class="inline-flex items-stretch border border-zinc-400 overflow-hidden" style="border-radius: 3px;">
-                                    <span class="w-2 bg-blue-700"></span>
-                                    <span class="bg-zinc-100 text-zinc-900 font-mono font-bold text-xs tracking-wider px-1.5 py-0.5">{{ $p->numer_rejestracyjny }}</span>
+                                    <span class="w-2 bg-tablica"></span>
+                                    <span class="bg-white text-black font-mono font-bold text-xs tracking-wider px-1.5 py-0.5">{{ $p->numer_rejestracyjny }}</span>
                                 </span>
                                 <span class="text-xs text-zinc-400">
                                     {{ $p->rok_produkcji ? $p->rok_produkcji . ' · ' : '' }}{{ $p->liczba_wizyt }} {{ $p->liczba_wizyt === 1 ? 'wizyta' : ($p->liczba_wizyt >= 2 && $p->liczba_wizyt <= 4 ? 'wizyty' : 'wizyt') }}

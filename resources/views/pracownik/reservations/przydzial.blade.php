@@ -30,7 +30,7 @@
 @endphp
 
 <form method="POST" action="{{ route('pracownik.reservations.przydzial.update', $rezerwacja) }}"
-      class="bg-[#1F2128] border border-zinc-800 p-6 max-w-md space-y-4" style="border-radius: 2px;">
+      class="bg-karta border border-zinc-800 p-6 max-w-md space-y-4" style="border-radius: 2px;">
     @csrf
     @method('PUT')
 
@@ -44,7 +44,7 @@
             </p>
         @else
             <select name="id_mechanika"
-                class="w-full bg-[#15161A] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
+                class="w-full bg-tlo border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
                 @foreach ($mechanicy as $m)
                     <option value="{{ $m->id_uzytkownika }}"
                         {{ (string) old('id_mechanika', $rezerwacja->id_mechanika) === (string) $m->id_uzytkownika ? 'selected' : '' }}>

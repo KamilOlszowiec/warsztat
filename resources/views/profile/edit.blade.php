@@ -39,7 +39,7 @@
             ->count();
     }
 
-    $klasaPola = 'w-full bg-[#15161A] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600';
+    $klasaPola = 'w-full bg-tlo border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600';
 @endphp
 
 <p class="text-sm font-mono text-orange-500 mb-1">USTAWIENIA</p>
@@ -47,7 +47,7 @@
 
 <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start max-w-4xl">
 
-    <aside class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+    <aside class="bg-karta border border-zinc-800" style="border-radius: 2px;">
         <div class="p-6 text-center border-b border-zinc-800">
             <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center bg-orange-600 text-white text-2xl font-bold" style="border-radius: 50%;">
                 {{ $inicjaly }}
@@ -82,11 +82,11 @@
 
         @if ($user->czyKlient())
             <div class="grid grid-cols-2 divide-x divide-zinc-800 border-b border-zinc-800">
-                <a href="{{ route('klient.vehicles.index') }}" class="p-4 text-center hover:bg-white/[0.02]">
+                <a href="{{ route('klient.vehicles.index') }}" class="p-4 text-center hover:bg-nakladka">
                     <p class="text-xl font-bold text-zinc-50">{{ $liczbaPojazdow }}</p>
                     <p class="text-[10px] font-mono text-zinc-500">POJAZDY</p>
                 </a>
-                <a href="{{ route('klient.reservations.index') }}" class="p-4 text-center hover:bg-white/[0.02]">
+                <a href="{{ route('klient.reservations.index') }}" class="p-4 text-center hover:bg-nakladka">
                     <p class="text-xl font-bold text-zinc-50">{{ $liczbaWizyt }}</p>
                     <p class="text-[10px] font-mono text-zinc-500">WIZYTY</p>
                 </a>
@@ -148,8 +148,8 @@
 
         @if ($tylkoPodglad)
             {{-- Dane konta służbowego – tylko do podglądu --}}
-            <div data-panel="dane" class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
-                <div class="flex gap-3 items-start px-5 py-3.5 bg-[#18191D] border-b border-zinc-800">
+            <div data-panel="dane" class="bg-karta border border-zinc-800" style="border-radius: 2px;">
+                <div class="flex gap-3 items-start px-5 py-3.5 bg-karta-2 border-b border-zinc-800">
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-400 shrink-0 mt-0.5">
                         <rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
                     </svg>
@@ -181,7 +181,7 @@
             </div>
         @else
             <form data-panel="dane" method="POST" action="{{ route('profile.update') }}#dane"
-                  class="bg-[#1F2128] border border-zinc-800 p-6 space-y-4" style="border-radius: 2px;">
+                  class="bg-karta border border-zinc-800 p-6 space-y-4" style="border-radius: 2px;">
                 @csrf
                 @method('PUT')
 
@@ -222,7 +222,7 @@
         @endif
 
         <form data-panel="haslo" method="POST" action="{{ route('profile.password') }}#haslo"
-              class="hidden bg-[#1F2128] border border-zinc-800 p-6 space-y-4" style="border-radius: 2px;">
+              class="hidden bg-karta border border-zinc-800 p-6 space-y-4" style="border-radius: 2px;">
             @csrf
             @method('PUT')
 

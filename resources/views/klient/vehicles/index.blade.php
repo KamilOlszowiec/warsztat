@@ -23,7 +23,7 @@
     @enderror
 
     @if ($pojazdy->isEmpty())
-        <div class="bg-[#1F2128] border border-dashed border-zinc-600 p-10 text-center" style="border-radius: 2px;">
+        <div class="bg-karta border border-dashed border-zinc-600 p-10 text-center" style="border-radius: 2px;">
             <p class="text-zinc-200 font-medium mb-1">Nie masz jeszcze żadnego pojazdu</p>
             <p class="text-sm text-zinc-400 mb-4">Dodaj samochód, żeby umówić wizytę i śledzić historię napraw.</p>
             <a href="{{ route('klient.vehicles.create') }}" class="text-sm font-semibold text-orange-500 hover:text-orange-400">Dodaj pierwszy pojazd →</a>
@@ -41,7 +41,7 @@
                         ->first();
                 @endphp
 
-                <div class="bg-[#1F2128] border border-zinc-800 hover:border-zinc-700 transition" style="border-radius: 2px;">
+                <div class="bg-karta border border-zinc-800 hover:border-zinc-700 transition" style="border-radius: 2px;">
                     <details class="group">
                         <summary class="list-none cursor-pointer p-5 [&::-webkit-details-marker]:hidden">
                             <div class="flex items-start justify-between gap-4 mb-4">
@@ -53,8 +53,8 @@
                                     </p>
                                 </div>
                                 <div class="flex items-stretch shrink-0 border border-zinc-400 overflow-hidden" style="border-radius: 3px;">
-                                    <span class="bg-blue-700 w-2.5"></span>
-                                    <span class="bg-zinc-100 text-zinc-900 font-mono font-bold text-sm tracking-wider px-2 py-1">{{ $pojazd->numer_rejestracyjny }}</span>
+                                    <span class="bg-tablica w-2.5"></span>
+                                    <span class="bg-white text-black font-mono font-bold text-sm tracking-wider px-2 py-1">{{ $pojazd->numer_rejestracyjny }}</span>
                                 </div>
                             </div>
 

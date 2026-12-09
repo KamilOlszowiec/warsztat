@@ -16,14 +16,14 @@
         </div>
         <div class="flex gap-2.5">
             <a href="{{ route('admin.services.index') }}"
-               class="inline-flex items-center min-h-[44px] px-4 border border-zinc-700 text-zinc-300 hover:text-white text-sm font-medium" style="border-radius: 2px;">Anuluj</a>
+               class="inline-flex items-center min-h-[44px] px-4 border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-sm font-medium" style="border-radius: 2px;">Anuluj</a>
             <button type="submit" form="form-uslugi"
                     class="min-h-[44px] px-5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition" style="border-radius: 2px;">Zapisz zmiany</button>
         </div>
     </div>
 
     <form id="form-uslugi" method="POST" action="{{ route('admin.services.update', $usluga) }}"
-          class="bg-[#1F2128] border border-zinc-800 p-6 space-y-4" style="border-radius: 2px;">
+          class="bg-karta border border-zinc-800 p-6 space-y-4" style="border-radius: 2px;">
         @csrf
         @method('PUT')
         @include('admin.services._form', ['usluga' => $usluga])

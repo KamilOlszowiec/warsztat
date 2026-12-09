@@ -12,7 +12,7 @@
     <label class="block">
         <span class="block mb-1.5 text-[11px] font-mono text-zinc-400">E-MAIL</span>
         <input type="email" name="email" value="{{ old('email', $email) }}" readonly
-               class="w-full h-[46px] px-3.5 bg-[#18191D] border border-zinc-800 text-zinc-400 text-[15px] cursor-not-allowed" style="border-radius: 2px;">
+               class="w-full h-[46px] px-3.5 bg-karta-2 border border-zinc-800 text-zinc-400 text-[15px] cursor-not-allowed" style="border-radius: 2px;">
         @error('email') <span class="block text-xs text-red-400 mt-1">{{ $message }}</span> @enderror
     </label>
 
@@ -21,12 +21,12 @@
             <label class="block">
                 <span class="block mb-1.5 text-[11px] font-mono text-zinc-400">NOWE HASŁO</span>
                 <input id="haslo" type="password" name="password" required autofocus autocomplete="new-password"
-                       class="w-full h-[46px] px-3.5 bg-[#1F2128] border {{ $errors->has('password') ? 'border-red-600' : 'border-zinc-700' }} text-zinc-50 text-[15px] focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
+                       class="w-full h-[46px] px-3.5 bg-karta border {{ $errors->has('password') ? 'border-red-600' : 'border-zinc-700' }} text-zinc-50 text-[15px] focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
             </label>
             <label class="block">
                 <span class="block mb-1.5 text-[11px] font-mono text-zinc-400">POWTÓRZ HASŁO</span>
                 <input id="haslo-powtorz" type="password" name="password_confirmation" required autocomplete="new-password"
-                       class="w-full h-[46px] px-3.5 bg-[#1F2128] border border-zinc-700 text-zinc-50 text-[15px] focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
+                       class="w-full h-[46px] px-3.5 bg-karta border border-zinc-700 text-zinc-50 text-[15px] focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
             </label>
         </div>
         @include('auth._sila-hasla', ['pole' => 'haslo', 'powtorzenie' => 'haslo-powtorz'])

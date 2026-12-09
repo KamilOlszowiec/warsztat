@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="w-14 h-14 mb-5 flex items-center justify-center bg-orange-600/10" style="border-radius: 50%;">
-    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-orange-400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="M3 7l9 6 9-6"></path>
     </svg>
 </div>

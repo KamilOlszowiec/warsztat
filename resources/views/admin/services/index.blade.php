@@ -40,7 +40,7 @@
         @endforeach
     </nav>
 
-    <div class="relative bg-[#1F2128] border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
+    <div class="relative bg-karta border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
         <table class="w-full text-sm">
             <thead>
                 <tr class="border-b border-zinc-800 text-left">
@@ -57,7 +57,7 @@
                     @php
                         $mechanicy = $u->specjalizacja ? $u->specjalizacja->pracownicy : $wszyscyMechanicy;
                     @endphp
-                    <tr class="border-b border-zinc-800/60 hover:bg-white/[0.02]">
+                    <tr class="border-b border-zinc-800/60 hover:bg-nakladka">
                         <td class="px-4 py-3.5 max-w-[320px]">
                             <a href="{{ route('admin.services.edit', $u) }}" class="font-semibold text-zinc-50 hover:text-orange-400">{{ $u->nazwa }}</a>
                             @if ($u->opis)
@@ -76,7 +76,7 @@
                                 <div class="flex items-center">
                                     @foreach ($mechanicy as $m)
                                         <span title="{{ $m->imie }} {{ $m->nazwisko }}"
-                                              class="w-[26px] h-[26px] inline-flex items-center justify-center text-[10px] font-bold text-zinc-50 bg-zinc-600 border-2 border-[#1F2128] {{ $loop->first ? '' : '-ml-2' }}"
+                                              class="w-[26px] h-[26px] inline-flex items-center justify-center text-[10px] font-bold text-zinc-50 bg-zinc-600 border-2 border-karta {{ $loop->first ? '' : '-ml-2' }}"
                                               style="border-radius: 50%;">{{ mb_strtoupper(mb_substr($m->imie, 0, 1) . mb_substr($m->nazwisko, 0, 1), 'UTF-8') }}</span>
                                     @endforeach
                                     <span class="ml-2 text-xs text-zinc-400">

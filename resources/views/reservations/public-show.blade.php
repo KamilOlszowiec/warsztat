@@ -4,14 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Szczegóły rezerwacji</title>
+    @include('layouts.partials.motyw')
     @vite('resources/css/app.css')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background: #15161A; }
+        body { font-family: 'Inter', sans-serif; background: var(--color-tlo, #15161A); }
     </style>
 </head>
 <body class="min-h-screen text-zinc-100 flex items-center justify-center px-4 py-12">
+
+    @include('layouts.partials.przelacznik-motywu-ikona')
 
     <div class="w-full max-w-lg">
         <div class="text-center mb-6">
@@ -19,7 +22,7 @@
             <h1 class="text-2xl font-bold text-zinc-50">Warsztat Samochodowy</h1>
         </div>
 
-        <div class="bg-[#1F2128] border-l-4 border-orange-600 p-6 md:p-8" style="border-radius: 2px;">
+        <div class="bg-karta border-l-4 border-orange-600 p-6 md:p-8" style="border-radius: 2px;">
 
             <div class="flex items-center justify-between mb-6">
                 <p class="text-zinc-400 text-sm">Rezerwacja #{{ $rezerwacja->id_rezerwacji }}</p>

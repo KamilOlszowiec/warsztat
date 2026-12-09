@@ -14,7 +14,7 @@
 
     <div class="space-y-6">
         @foreach ($tygodnie as $tydzien)
-            <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+            <section class="bg-karta border border-zinc-800" style="border-radius: 2px;">
                 <div class="flex items-baseline justify-between gap-4 px-5 py-3.5 border-b border-zinc-800">
                     <h2 class="font-semibold text-zinc-50">
                         {{ $tydzien['poczatek']->format('d.m') }} – {{ $tydzien['koniec']->format('d.m.Y') }}

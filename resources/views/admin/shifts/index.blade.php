@@ -18,7 +18,7 @@
                   onsubmit="return confirm('Zastąpić grafik tego tygodnia kopią poprzedniego tygodnia?');">
                 @csrf
                 <input type="hidden" name="tydzien" value="{{ $poczatek->toDateString() }}">
-                <button type="submit" class="min-h-[40px] px-3.5 border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 text-[13px] font-medium transition" style="border-radius: 2px;">
+                <button type="submit" class="min-h-[40px] px-3.5 border border-zinc-700 text-zinc-300 hover:text-zinc-50 hover:border-zinc-500 text-[13px] font-medium transition" style="border-radius: 2px;">
                     Kopiuj poprzedni tydzień
                 </button>
             </form>
@@ -35,12 +35,12 @@
 
     <div class="flex flex-wrap items-center gap-2">
         <a href="{{ route('admin.shifts.index', ['tydzien' => $poczatek->copy()->subWeek()->toDateString()]) }}" aria-label="Poprzedni tydzień"
-           class="w-10 h-10 flex items-center justify-center bg-[#1F2128] border border-zinc-700 text-zinc-300 hover:text-white text-lg" style="border-radius: 2px;">‹</a>
+           class="w-10 h-10 flex items-center justify-center bg-karta border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-lg" style="border-radius: 2px;">‹</a>
         <p class="min-w-[200px] text-center font-semibold text-zinc-50">
             {{ $poczatek->format('d.m') }} – {{ $koniec->translatedFormat('d.m.Y') }}
         </p>
         <a href="{{ route('admin.shifts.index', ['tydzien' => $poczatek->copy()->addWeek()->toDateString()]) }}" aria-label="Następny tydzień"
-           class="w-10 h-10 flex items-center justify-center bg-[#1F2128] border border-zinc-700 text-zinc-300 hover:text-white text-lg" style="border-radius: 2px;">›</a>
+           class="w-10 h-10 flex items-center justify-center bg-karta border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-lg" style="border-radius: 2px;">›</a>
         @unless ($poczatek->isSameDay(today()->startOfWeek()))
             <a href="{{ route('admin.shifts.index') }}" class="h-10 inline-flex items-center px-3.5 border border-zinc-700 text-zinc-400 hover:text-zinc-200 text-sm" style="border-radius: 2px;">Bieżący tydzień</a>
         @endunless
@@ -52,7 +52,7 @@
     @enderror
 
     @if ($pracownicy->isEmpty())
-        <div class="bg-[#1F2128] border border-zinc-800 p-8 text-center text-zinc-400" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 p-8 text-center text-zinc-400" style="border-radius: 2px;">
             Brak mechaników. Dodaj pracownika w zakładce <a href="{{ route('admin.users.index') }}" class="text-orange-500 hover:text-orange-400">Użytkownicy</a>.
         </div>
     @else
@@ -61,7 +61,7 @@
         @method('PUT')
         <input type="hidden" name="tydzien" value="{{ $poczatek->toDateString() }}">
 
-        <div class="relative bg-[#1F2128] border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
+        <div class="relative bg-karta border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
             <table class="w-full min-w-[900px] border-collapse text-sm">
                 <thead>
                     <tr class="border-b border-zinc-800">
@@ -139,7 +139,7 @@
                         </tr>
                     @endforeach
 
-                    <tr class="bg-[#18191D]">
+                    <tr class="bg-karta-2">
                         <td class="px-3.5 py-2.5 text-[11px] font-mono text-zinc-400">OBSADA</td>
                         @foreach ($dni as $dzien)
                             @php
@@ -160,7 +160,7 @@
             </table>
         </div>
 
-        <section id="panel-edycji" class="bg-[#1F2128] border border-zinc-800 px-5 py-4" style="border-radius: 2px;" aria-live="polite">
+        <section id="panel-edycji" class="bg-karta border border-zinc-800 px-5 py-4" style="border-radius: 2px;" aria-live="polite">
             <p id="panel-pusty" class="text-sm text-zinc-400">Wybierz komórkę w grafiku, żeby ustawić zmianę mechanika.</p>
 
             <div id="panel-tresc" class="hidden flex flex-wrap items-center gap-4">
@@ -172,10 +172,10 @@
                 <div id="panel-szablony" class="flex flex-wrap gap-2"></div>
                 <div class="flex items-center gap-2">
                     <label class="sr-only" for="panel-od">Od</label>
-                    <select id="panel-od" class="h-[44px] px-2 bg-[#15161A] border border-zinc-700 text-zinc-100 text-sm font-mono focus:outline-none focus:border-orange-600" style="border-radius: 2px;"></select>
+                    <select id="panel-od" class="h-[44px] px-2 bg-tlo border border-zinc-700 text-zinc-100 text-sm font-mono focus:outline-none focus:border-orange-600" style="border-radius: 2px;"></select>
                     <span class="text-zinc-500">–</span>
                     <label class="sr-only" for="panel-do">Do</label>
-                    <select id="panel-do" class="h-[44px] px-2 bg-[#15161A] border border-zinc-700 text-zinc-100 text-sm font-mono focus:outline-none focus:border-orange-600" style="border-radius: 2px;"></select>
+                    <select id="panel-do" class="h-[44px] px-2 bg-tlo border border-zinc-700 text-zinc-100 text-sm font-mono focus:outline-none focus:border-orange-600" style="border-radius: 2px;"></select>
                 </div>
             </div>
         </section>
@@ -221,7 +221,7 @@
 
         let tlo;
         if (!maZmiane) {
-            tlo = 'border border-zinc-800 bg-[repeating-linear-gradient(135deg,#18191D_0_5px,#202127_5px_10px)]';
+            tlo = 'border border-zinc-800 bg-[repeating-linear-gradient(135deg,var(--color-karta-2)_0_5px,var(--color-nakladka-2)_5px_10px)]';
         } else if (pozaGodzinami) {
             tlo = 'bg-yellow-900/25 border border-yellow-500/50';
         } else {

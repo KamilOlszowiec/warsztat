@@ -8,7 +8,7 @@
         'zatwierdzona' => 'bg-green-900/50 border-l-[3px] border-green-400',
         'zakończona'   => 'bg-blue-900/40 border-l-[3px] border-blue-400',
     ];
-    $tloSiatki = 'background-image: repeating-linear-gradient(to bottom, #2C2D33 0 1px, transparent 1px 64px), repeating-linear-gradient(to bottom, #232429 0 1px, transparent 1px 32px);';
+    $tloSiatki = 'background-image: repeating-linear-gradient(to bottom, var(--color-siatka-godzina) 0 1px, transparent 1px 64px), repeating-linear-gradient(to bottom, var(--color-siatka-polgodzina) 0 1px, transparent 1px 32px);';
     $kreskowanie = 'background: repeating-linear-gradient(135deg, rgba(24,25,29,0.9) 0 6px, rgba(36,37,43,0.9) 6px 12px);';
     $liczbaKolumn = count($kolumny);
     $siatka = 'grid-template-columns: 56px repeat(' . max($liczbaKolumn, 1) . ', minmax(150px, 1fr));';
@@ -25,10 +25,10 @@
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('pracownik.reservations.plan', ['data' => $dzien->copy()->subDay()->toDateString()]) }}" aria-label="Poprzedni dzień"
-               class="w-10 h-10 flex items-center justify-center bg-[#1F2128] border border-zinc-700 text-zinc-300 hover:text-white text-lg" style="border-radius: 2px;">‹</a>
+               class="w-10 h-10 flex items-center justify-center bg-karta border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-lg" style="border-radius: 2px;">‹</a>
             <p class="min-w-[230px] text-center font-semibold text-zinc-50">{{ $dzien->translatedFormat('l, j F Y') }}</p>
             <a href="{{ route('pracownik.reservations.plan', ['data' => $dzien->copy()->addDay()->toDateString()]) }}" aria-label="Następny dzień"
-               class="w-10 h-10 flex items-center justify-center bg-[#1F2128] border border-zinc-700 text-zinc-300 hover:text-white text-lg" style="border-radius: 2px;">›</a>
+               class="w-10 h-10 flex items-center justify-center bg-karta border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-lg" style="border-radius: 2px;">›</a>
             @unless ($dzien->isToday())
                 <a href="{{ route('pracownik.reservations.plan') }}"
                    class="h-10 inline-flex items-center px-3.5 border border-zinc-700 text-zinc-400 hover:text-zinc-200 text-sm" style="border-radius: 2px;">Dziś</a>
@@ -36,7 +36,7 @@
             <form method="GET" action="{{ route('pracownik.reservations.plan') }}">
                 <label for="data-planu" class="sr-only">Przejdź do dnia</label>
                 <input id="data-planu" type="date" name="data" value="{{ $dzien->toDateString() }}" onchange="this.form.submit()"
-                       class="h-10 px-2 bg-[#1F2128] border border-zinc-700 text-zinc-300 text-sm [color-scheme:dark]" style="border-radius: 2px;">
+                       class="h-10 px-2 bg-karta border border-zinc-700 text-zinc-300 text-sm" style="border-radius: 2px;">
             </form>
         </div>
         <div class="flex flex-wrap gap-4 text-xs text-zinc-400">
@@ -59,7 +59,7 @@
 
     <div class="flex flex-wrap gap-5 items-start">
 
-        <section aria-label="Plan dnia mechaników" class="flex-[1_1_560px] min-w-0 bg-[#1F2128] border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
+        <section aria-label="Plan dnia mechaników" class="flex-[1_1_560px] min-w-0 bg-karta border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
             @if ($liczbaKolumn === 0)
                 <p class="p-8 text-center text-sm text-zinc-400">Brak pracowników w systemie.</p>
             @else
@@ -102,7 +102,7 @@
                                     @endphp
                                     @php $krotka = $w['wysokosc'] < 50; @endphp
                                     <a href="{{ $url($r) }}" @if ($zaznaczona) aria-current="true" @endif
-                                       class="absolute left-1 right-1 overflow-hidden {{ $krotka ? 'flex items-center gap-1.5 px-2' : 'px-2 py-1' }} {{ $bloki[$r->status] ?? 'bg-zinc-800' }} {{ $zaznaczona ? 'ring-2 ring-orange-500 ring-offset-1 ring-offset-[#1F2128]' : 'hover:brightness-125' }}"
+                                       class="absolute left-1 right-1 overflow-hidden {{ $krotka ? 'flex items-center gap-1.5 px-2' : 'px-2 py-1' }} {{ $bloki[$r->status] ?? 'bg-zinc-800' }} {{ $zaznaczona ? 'ring-2 ring-orange-500 ring-offset-1 ring-offset-karta' : 'hover:brightness-125' }}"
                                        style="top: {{ $w['top'] + 1 }}px; height: {{ max($w['wysokosc'] - 3, 18) }}px; border-radius: 2px;"
                                        title="{{ $r->termin_rozpoczecia->format('H:i') }}–{{ $r->termin_zakonczenia->format('H:i') }} · {{ $r->nazwy_uslug }} – {{ $r->klient->imie }} {{ $r->klient->nazwisko }}">
                                         @if ($krotka)
@@ -127,7 +127,7 @@
             @endif
         </section>
 
-        <aside aria-label="Szczegóły wizyty" class="w-full lg:w-[300px] shrink-0 bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+        <aside aria-label="Szczegóły wizyty" class="w-full lg:w-[300px] shrink-0 bg-karta border border-zinc-800" style="border-radius: 2px;">
             @if ($wybrana)
                 @php
                     $r = $wybrana;
@@ -195,30 +195,30 @@
                         <div class="flex gap-2">
                             @if ($przyszla && auth()->user()->czyAdministrator())
                                 <a href="{{ route('pracownik.reservations.przydzial', $r) }}"
-                                   class="flex-1 min-h-[40px] inline-flex items-center justify-center border border-zinc-700 text-zinc-300 hover:text-white text-[13px]" style="border-radius: 2px;">Mechanik</a>
+                                   class="flex-1 min-h-[40px] inline-flex items-center justify-center border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-[13px]" style="border-radius: 2px;">Mechanik</a>
                             @endif
                             <a href="{{ route('pracownik.reservations.edit-termin', $r) }}"
-                               class="flex-1 min-h-[40px] inline-flex items-center justify-center border border-zinc-700 text-zinc-300 hover:text-white text-[13px]" style="border-radius: 2px;">Zmień termin</a>
+                               class="flex-1 min-h-[40px] inline-flex items-center justify-center border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-[13px]" style="border-radius: 2px;">Zmień termin</a>
                         </div>
                     @elseif ($r->status === 'zakończona')
                         <p class="text-[13px] text-zinc-400">Wizyta zakończona – klient dostał mail z podsumowaniem.</p>
                         @include('partials.protokol', ['r' => $r])
                         @if ($r->mozeEdytowacProtokol(auth()->user()))
                             <a href="{{ route('pracownik.reservations.protokol', $r) }}"
-                               class="w-full min-h-[40px] mt-2 inline-flex items-center justify-center border border-zinc-700 text-zinc-300 hover:text-white text-[13px]" style="border-radius: 2px;">Popraw protokół</a>
+                               class="w-full min-h-[40px] mt-2 inline-flex items-center justify-center border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-[13px]" style="border-radius: 2px;">Popraw protokół</a>
                         @endif
                     @endif
                 </div>
                 
                 @if ($r->status === 'oczekująca' && $r->mozeZarzadzac(auth()->user()))
                     <div id="modal-odrzucenia" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4">
-                        <div class="bg-[#1F2128] border border-zinc-800 p-6 max-w-sm w-full" style="border-radius: 2px;">
+                        <div class="bg-karta border border-zinc-800 p-6 max-w-sm w-full" style="border-radius: 2px;">
                             <p class="text-zinc-200 font-semibold mb-3">Odrzuć rezerwację</p>
                             <form method="POST" action="{{ route('pracownik.reservations.reject', $r) }}">
                                 @csrf
                                 <label class="block text-xs font-mono text-zinc-400 mb-1.5">POWÓD (OPCJONALNIE – TRAFI DO MAILA DO KLIENTA)</label>
                                 <textarea name="powod" rows="3" placeholder="np. brak części, zły termin dla warsztatu"
-                                    class="w-full bg-[#15161A] border border-zinc-700 text-zinc-100 px-3 py-2.5 mb-4 focus:outline-none focus:border-orange-600" style="border-radius: 2px;"></textarea>
+                                    class="w-full bg-tlo border border-zinc-700 text-zinc-100 px-3 py-2.5 mb-4 focus:outline-none focus:border-orange-600" style="border-radius: 2px;"></textarea>
                                 <div class="flex gap-3">
                                     <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 transition" style="border-radius: 2px;">Odrzuć</button>
                                     <button type="button" onclick="document.getElementById('modal-odrzucenia').classList.add('hidden')"

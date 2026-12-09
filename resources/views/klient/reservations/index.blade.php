@@ -63,11 +63,11 @@
 
             <div class="space-y-3">
                 @foreach ($rezerwacjeMiesiaca as $r)
-                    <article class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+                    <article class="bg-karta border border-zinc-800" style="border-radius: 2px;">
                         <div class="flex flex-wrap items-center gap-5 p-5">
 
                             {{-- Kartka z kalendarza --}}
-                            <div class="w-16 shrink-0 text-center py-2.5 bg-[#18191D] border border-zinc-800" style="border-radius: 2px;">
+                            <div class="w-16 shrink-0 text-center py-2.5 bg-karta-2 border border-zinc-800" style="border-radius: 2px;">
                                 <p class="text-[10px] font-mono text-zinc-400">{{ mb_strtoupper($r->termin_rozpoczecia->translatedFormat('D'), 'UTF-8') }}</p>
                                 <p class="text-2xl font-bold text-zinc-50 leading-tight">{{ $r->termin_rozpoczecia->format('d') }}</p>
                                 <p class="text-[10px] font-mono text-zinc-400">{{ mb_strtoupper($r->termin_rozpoczecia->translatedFormat('M'), 'UTF-8') }}</p>
@@ -95,7 +95,7 @@
                         </div>
 
                         {{-- Pasek akcji --}}
-                        <div class="flex flex-wrap items-center gap-5 px-5 py-3 border-t border-zinc-800 bg-[#1C1D22]">
+                        <div class="flex flex-wrap items-center gap-5 px-5 py-3 border-t border-zinc-800 bg-karta-3">
                             @if ($r->status === 'oczekująca')
                                 <span class="text-sm text-yellow-400">Czeka na potwierdzenie warsztatu – dostaniesz e-mail.</span>
                             @endif
@@ -117,7 +117,7 @@
                 @endforeach
             </div>
         @empty
-            <div class="bg-[#1F2128] border border-dashed border-zinc-600 p-10 text-center" style="border-radius: 2px;">
+            <div class="bg-karta border border-dashed border-zinc-600 p-10 text-center" style="border-radius: 2px;">
                 <p class="text-zinc-200 font-medium mb-1">Nie masz zaplanowanych wizyt</p>
                 <p class="text-sm text-zinc-400 mb-4">Wybierz usługi i wolny termin – zajmie to około minuty.</p>
                 <a href="{{ route('klient.reservations.create') }}" class="text-sm font-semibold text-orange-500 hover:text-orange-400">Umów wizytę →</a>
@@ -126,10 +126,10 @@
     @endif
 
     @if ($zakladka === 'historia')
-        <div class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800" style="border-radius: 2px;">
             @forelse ($historia as $r)
                 <a href="{{ route('klient.reservations.show', $r) }}"
-                   class="flex items-center gap-4 px-5 py-4 border-b border-zinc-800 hover:bg-white/[0.02] transition">
+                   class="flex items-center gap-4 px-5 py-4 border-b border-zinc-800 hover:bg-nakladka transition">
                     <div class="w-12 shrink-0 text-center">
                         <p class="text-2xl font-bold leading-none text-zinc-400">{{ $r->termin_rozpoczecia->format('d') }}</p>
                         <p class="text-[11px] font-mono text-zinc-400 mt-1">{{ mb_strtoupper($r->termin_rozpoczecia->translatedFormat('M'), 'UTF-8') }}</p>

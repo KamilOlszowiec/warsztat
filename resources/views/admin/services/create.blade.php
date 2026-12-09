@@ -5,7 +5,7 @@
 <p class="text-sm font-mono text-orange-500 mb-1">NOWA USŁUGA</p>
 <h1 class="text-2xl font-bold text-zinc-50 mb-6">Dodaj usługę</h1>
 
-<form method="POST" action="{{ route('admin.services.store') }}" class="bg-[#1F2128] border border-zinc-800 p-6 max-w-lg space-y-4" style="border-radius: 2px;">
+<form method="POST" action="{{ route('admin.services.store') }}" class="bg-karta border border-zinc-800 p-6 max-w-lg space-y-4" style="border-radius: 2px;">
     @csrf
     @include('admin.services._form')
 

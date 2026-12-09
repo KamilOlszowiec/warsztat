@@ -16,15 +16,15 @@
        class="inline-flex items-center min-h-[44px] px-4 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition" style="border-radius: 2px;">
         + Nowa wizyta
     </a>
-    <nav class="flex bg-[#1F2128] border border-zinc-800 p-[3px]" style="border-radius: 2px;" aria-label="Widok rezerwacji">
+    <nav class="flex bg-karta border border-zinc-800 p-[3px]" style="border-radius: 2px;" aria-label="Widok rezerwacji">
         <a href="{{ route('pracownik.reservations.plan') }}"
            @if ($aktywna === 'plan') aria-current="page" @endif
-           class="inline-flex items-center min-h-[38px] px-4 text-sm transition {{ $aktywna === 'plan' ? 'bg-orange-600 text-white font-semibold' : 'text-zinc-300 hover:text-white font-medium' }}" style="border-radius: 2px;">
+           class="inline-flex items-center min-h-[38px] px-4 text-sm transition {{ $aktywna === 'plan' ? 'bg-orange-600 text-white font-semibold' : 'text-zinc-300 hover:text-zinc-50 font-medium' }}" style="border-radius: 2px;">
             Plan dnia
         </a>
         <a href="{{ route('pracownik.reservations.index') }}"
            @if ($aktywna === 'lista') aria-current="page" @endif
-           class="inline-flex items-center gap-1.5 min-h-[38px] px-4 text-sm transition {{ $aktywna === 'lista' ? 'bg-orange-600 text-white font-semibold' : 'text-zinc-300 hover:text-white font-medium' }}" style="border-radius: 2px;">
+           class="inline-flex items-center gap-1.5 min-h-[38px] px-4 text-sm transition {{ $aktywna === 'lista' ? 'bg-orange-600 text-white font-semibold' : 'text-zinc-300 hover:text-zinc-50 font-medium' }}" style="border-radius: 2px;">
             Lista
             @if ($liczbaOczekujacychZakladka > 0)
                 <span class="px-1.5 text-[11px] bg-yellow-900 text-yellow-200" style="border-radius: 10px;">{{ $liczbaOczekujacychZakladka }}</span>

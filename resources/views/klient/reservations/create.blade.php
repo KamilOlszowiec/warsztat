@@ -6,7 +6,7 @@
 <h1 class="text-2xl font-bold text-zinc-50 mb-6">Umów wizytę</h1>
 
 @if ($pojazdy->isEmpty())
-    <div class="bg-[#1F2128] border border-zinc-800 p-6 max-w-lg" style="border-radius: 2px;">
+    <div class="bg-karta border border-zinc-800 p-6 max-w-lg" style="border-radius: 2px;">
         <p class="text-zinc-400 mb-4">Musisz najpierw dodać pojazd, zanim umówisz wizytę.</p>
         <a href="{{ route('klient.vehicles.create') }}" class="text-orange-500 hover:text-orange-400 font-medium">
             Dodaj pojazd →
@@ -41,7 +41,7 @@
                                data-nazwa="{{ $u->nazwa }}" data-czas="{{ $u->czas_trwania }}" data-cena="{{ $u->cena }}"
                                class="peer sr-only"
                                {{ in_array($u->id_uslugi, old('uslugi', [])) ? 'checked' : '' }}>
-                        <div class="flex items-center justify-between gap-4 px-4 py-2.5 bg-[#1F2128] border border-zinc-800 hover:border-zinc-600 peer-checked:border-orange-600 peer-checked:bg-orange-600/10 transition" style="border-radius: 2px;">
+                        <div class="flex items-center justify-between gap-4 px-4 py-2.5 bg-karta border border-zinc-800 hover:border-zinc-600 peer-checked:border-orange-600 peer-checked:bg-orange-600/10 transition" style="border-radius: 2px;">
                             <div class="min-w-0">
                                 <p class="text-sm font-medium text-zinc-100">
                                     {{ $u->nazwa }}
@@ -65,7 +65,7 @@
             <div class="mb-5 max-w-sm">
                 <label for="pole-mechanik" class="block text-xs font-mono text-zinc-400 mb-1.5">MECHANIK</label>
                 <select id="pole-mechanik" name="id_mechanika"
-                        class="w-full bg-[#1F2128] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
+                        class="w-full bg-karta border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
                     <option value="">Dowolny mechanik (najwcześniejszy termin)</option>
                 </select>
                 <p class="text-xs text-zinc-500 mt-1.5">Lista zawiera tylko mechaników, którzy wykonują wszystkie wybrane usługi.</p>
@@ -92,7 +92,7 @@
                                data-opis="{{ $p->marka }} {{ $p->model }} ({{ $p->numer_rejestracyjny }})"
                                class="peer sr-only"
                                {{ (string) old('pojazd_id', request('pojazd')) === (string) $p->id_pojazdu ? 'checked' : '' }}>
-                        <div class="flex items-center justify-between gap-4 px-4 py-3 bg-[#1F2128] border border-zinc-800 hover:border-zinc-600 peer-checked:border-orange-600 peer-checked:bg-orange-600/10 transition" style="border-radius: 2px;">
+                        <div class="flex items-center justify-between gap-4 px-4 py-3 bg-karta border border-zinc-800 hover:border-zinc-600 peer-checked:border-orange-600 peer-checked:bg-orange-600/10 transition" style="border-radius: 2px;">
                             <div>
                                 <p class="font-medium text-zinc-100">{{ $p->marka }} {{ $p->model }}</p>
                                 <p class="text-xs text-zinc-500 mt-0.5">{{ $p->rok_produkcji ? $p->rok_produkcji . ' · ' : '' }}{{ $p->vin ? 'VIN ' . $p->vin : '' }}</p>
@@ -106,14 +106,14 @@
 
             <label class="block text-xs font-mono text-zinc-400 mb-1.5">UWAGI DLA WARSZTATU (OPCJONALNIE)</label>
             <textarea name="uwagi" rows="3" maxlength="500" placeholder="np. stuki przy hamowaniu, auto zostawię na cały dzień"
-                class="w-full bg-[#15161A] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">{{ old('uwagi') }}</textarea>
+                class="w-full bg-tlo border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">{{ old('uwagi') }}</textarea>
             @error('uwagi') <p class="text-sm text-red-500 mt-1">{{ $message }}</p> @enderror
         </section>
 
         <section data-krok="4" class="hidden">
             <h2 class="text-lg font-semibold text-zinc-50 mb-1">Potwierdź rezerwację</h2>
             <p class="text-sm text-zinc-500 mb-5">Sprawdź szczegóły. Rezerwacja trafi do warsztatu jako oczekująca – o zatwierdzeniu poinformujemy Cię e-mailem.</p>
-            <div id="potwierdzenie" class="bg-[#1F2128] border border-zinc-800 divide-y divide-zinc-800" style="border-radius: 2px;"></div>
+            <div id="potwierdzenie" class="bg-karta border border-zinc-800 divide-y divide-zinc-800" style="border-radius: 2px;"></div>
         </section>
 
         <div class="flex items-center justify-between mt-8 pt-5 border-t border-zinc-800">
@@ -129,7 +129,7 @@
         </div>
     </div>
 
-    <aside class="bg-[#1F2128] border border-zinc-800 p-5 lg:sticky lg:top-6" style="border-radius: 2px;">
+    <aside class="bg-karta border border-zinc-800 p-5 lg:sticky lg:top-6" style="border-radius: 2px;">
         <p class="text-xs font-mono text-orange-500 mb-3">PODSUMOWANIE</p>
         <p class="text-xs font-mono text-zinc-500 mb-2">USŁUGI (<span id="pods-liczba">0</span>)</p>
         <div id="pods-uslugi" class="space-y-1.5 text-sm mb-4"></div>

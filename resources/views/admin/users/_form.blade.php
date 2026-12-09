@@ -2,7 +2,7 @@
     $u = $user ?? null;
     $wybrane = old('specjalizacje', $u ? $u->specjalizacje->pluck('id_specjalizacji')->all() : []);
     $rola = old('rola', $u->rola ?? 'pracownik');
-    $pole = 'w-full h-[42px] px-3 bg-[#15161A] border border-zinc-700 text-zinc-100 text-sm focus:outline-none focus:border-orange-600';
+    $pole = 'w-full h-[42px] px-3 bg-tlo border border-zinc-700 text-zinc-100 text-sm focus:outline-none focus:border-orange-600';
 @endphp
 
 @if ($errors->any() && !$errors->has('error'))
@@ -11,7 +11,7 @@
     </div>
 @endif
 
-<section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+<section class="bg-karta border border-zinc-800" style="border-radius: 2px;">
     <h2 class="px-5 py-4 border-b border-zinc-800 text-[15px] font-semibold text-zinc-50">Dane konta</h2>
     <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label class="block">
@@ -41,7 +41,7 @@
 </section>
 
 @unless ($u)
-    <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+    <section class="bg-karta border border-zinc-800" style="border-radius: 2px;">
         <h2 class="px-5 py-4 border-b border-zinc-800 text-[15px] font-semibold text-zinc-50">Hasło startowe</h2>
         <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label class="block">
@@ -57,7 +57,7 @@
     </section>
 @endunless
 
-<section id="sekcja-specjalizacji" class="bg-[#1F2128] border border-zinc-800 {{ $rola === 'pracownik' ? '' : 'hidden' }}" style="border-radius: 2px;">
+<section id="sekcja-specjalizacji" class="bg-karta border border-zinc-800 {{ $rola === 'pracownik' ? '' : 'hidden' }}" style="border-radius: 2px;">
     <div class="flex items-baseline justify-between gap-3 px-5 py-4 border-b border-zinc-800">
         <h2 class="text-[15px] font-semibold text-zinc-50">Specjalizacje</h2>
         <a href="{{ route('admin.specializations.index') }}" class="text-[13px] text-orange-500 hover:text-orange-400">Zarządzaj listą →</a>

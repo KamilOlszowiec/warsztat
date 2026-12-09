@@ -33,21 +33,21 @@
     </div>
 
     <section class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3.5">
-        <div class="bg-[#1F2128] border border-zinc-800 px-4 py-3.5" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 px-4 py-3.5" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">POJAZDY</p>
             <p class="text-2xl font-bold text-zinc-50 mt-1">{{ $user->pojazdy->count() }}</p>
         </div>
-        <div class="bg-[#1F2128] border border-zinc-800 px-4 py-3.5" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 px-4 py-3.5" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">WIZYTY</p>
             <p class="text-2xl font-bold text-zinc-50 mt-1">{{ $liczbaWizyt }}</p>
             <p class="text-xs text-zinc-400">{{ $zaplanowane }} zaplanowane, {{ $anulowane }} anulowane</p>
         </div>
-        <div class="bg-[#1F2128] border border-zinc-800 px-4 py-3.5" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 px-4 py-3.5" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">WYDAŁ W WARSZTACIE</p>
             <p class="text-2xl font-bold text-zinc-50 mt-1">{{ number_format($wydal, 0, ',', ' ') }} <span class="text-sm font-medium text-zinc-400">zł</span></p>
             <p class="text-xs text-zinc-400">z zakończonych wizyt</p>
         </div>
-        <div class="bg-[#1F2128] border border-zinc-800 px-4 py-3.5" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 px-4 py-3.5" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">NAJBLIŻSZA WIZYTA</p>
             @if ($najblizsza)
                 <p class="text-lg font-bold text-orange-400 mt-1">{{ $najblizsza->termin_rozpoczecia->translatedFormat('D, d.m') }} · {{ $najblizsza->termin_rozpoczecia->format('H:i') }}</p>
@@ -69,7 +69,7 @@
                         ->filter(fn ($r) => in_array($r->status, ['oczekująca', 'zatwierdzona']) && $r->termin_rozpoczecia->isFuture())
                         ->sortBy('termin_rozpoczecia')->first();
                 @endphp
-                <details class="group bg-[#1F2128] border border-zinc-800 open:border-zinc-700" style="border-radius: 2px;" @if ($jedenPojazd || $loop->first) open @endif>
+                <details class="group bg-karta border border-zinc-800 open:border-zinc-700" style="border-radius: 2px;" @if ($jedenPojazd || $loop->first) open @endif>
                     <summary class="list-none cursor-pointer px-5 py-4 [&::-webkit-details-marker]:hidden">
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div class="min-w-0">
@@ -78,8 +78,8 @@
                             </div>
                             <div class="flex items-center gap-3">
                                 <span class="inline-flex items-stretch border border-zinc-400 overflow-hidden" style="border-radius: 3px;">
-                                    <span class="w-2 bg-blue-700"></span>
-                                    <span class="bg-zinc-100 text-zinc-900 font-mono font-bold text-sm tracking-wider px-2 py-0.5">{{ $p->numer_rejestracyjny }}</span>
+                                    <span class="w-2 bg-tablica"></span>
+                                    <span class="bg-white text-black font-mono font-bold text-sm tracking-wider px-2 py-0.5">{{ $p->numer_rejestracyjny }}</span>
                                 </span>
                                 <span class="text-zinc-400 transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
                             </div>
@@ -121,14 +121,14 @@
                     </div>
                 </details>
             @empty
-                <div class="bg-[#1F2128] border border-dashed border-zinc-700 p-8 text-center text-sm text-zinc-400" style="border-radius: 2px;">
+                <div class="bg-karta border border-dashed border-zinc-700 p-8 text-center text-sm text-zinc-400" style="border-radius: 2px;">
                     Klient nie dodał jeszcze żadnego pojazdu.
                 </div>
             @endforelse
         </section>
 
         <div class="flex-[1_1_280px] min-w-0 space-y-5">
-            <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+            <section class="bg-karta border border-zinc-800" style="border-radius: 2px;">
                 <h2 class="px-5 py-4 border-b border-zinc-800 text-[15px] font-semibold text-zinc-50">Kontakt</h2>
                 <dl class="px-5 py-4 space-y-3 text-sm">
                     <div>
@@ -154,7 +154,7 @@
                 </dl>
             </section>
 
-            <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+            <section class="bg-karta border border-zinc-800" style="border-radius: 2px;">
                 <h2 class="px-5 py-4 border-b border-zinc-800 text-[15px] font-semibold text-zinc-50">Konto</h2>
                 <div class="px-5 py-4 space-y-2.5">
                     @if (!$user->email)
@@ -169,7 +169,7 @@
                         </div>
                         <form method="POST" action="{{ route('admin.users.verification', $user) }}">
                             @csrf
-                            <button type="submit" class="w-full min-h-[42px] border border-zinc-700 text-zinc-200 hover:text-white hover:border-zinc-500 text-[13px] font-medium transition" style="border-radius: 2px;">
+                            <button type="submit" class="w-full min-h-[42px] border border-zinc-700 text-zinc-200 hover:text-zinc-50 hover:border-zinc-500 text-[13px] font-medium transition" style="border-radius: 2px;">
                                 Wyślij ponownie link weryfikacyjny
                             </button>
                         </form>

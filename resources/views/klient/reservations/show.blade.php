@@ -69,7 +69,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6 items-start">
 
         <div class="space-y-6">
-        <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+        <section class="bg-karta border border-zinc-800" style="border-radius: 2px;">
             <div class="px-5 py-4 border-b border-zinc-800">
                 <h2 class="font-semibold text-zinc-50">Usługi</h2>
             </div>
@@ -101,7 +101,7 @@
         </section>
 
         @if ($r->maProtokol())
-            <section class="bg-[#1F2128] border border-zinc-800 divide-y divide-zinc-800" style="border-radius: 2px;">
+            <section class="bg-karta border border-zinc-800 divide-y divide-zinc-800" style="border-radius: 2px;">
                 <div class="px-5 py-4">
                     <p class="text-sm font-mono text-orange-500">PROTOKÓŁ Z WIZYTY</p>
                 </div>
@@ -134,7 +134,7 @@
         @endif
         </div>
 
-        <aside class="bg-[#1F2128] border border-zinc-800 divide-y divide-zinc-800" style="border-radius: 2px;">
+        <aside class="bg-karta border border-zinc-800 divide-y divide-zinc-800" style="border-radius: 2px;">
             <div class="px-5 py-4">
                 <p class="text-[11px] font-mono text-zinc-400 mb-1">TERMIN</p>
                 <p class="text-zinc-100">{{ $r->termin_rozpoczecia->translatedFormat('l, j F Y') }}</p>
@@ -147,8 +147,8 @@
                 <p class="text-[11px] font-mono text-zinc-400 mb-1">POJAZD</p>
                 <p class="text-zinc-100">{{ $r->pojazd->marka }} {{ $r->pojazd->model }}</p>
                 <span class="inline-flex items-stretch border border-zinc-400 overflow-hidden mt-2" style="border-radius: 3px;">
-                    <span class="w-2 bg-blue-700"></span>
-                    <span class="bg-zinc-100 text-zinc-900 font-mono font-bold text-xs tracking-wider px-1.5 py-0.5">{{ $r->pojazd->numer_rejestracyjny }}</span>
+                    <span class="w-2 bg-tablica"></span>
+                    <span class="bg-white text-black font-mono font-bold text-xs tracking-wider px-1.5 py-0.5">{{ $r->pojazd->numer_rejestracyjny }}</span>
                 </span>
             </div>
             <div class="px-5 py-4">

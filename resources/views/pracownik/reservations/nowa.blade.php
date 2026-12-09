@@ -3,9 +3,9 @@
 
 @section('content')
 @php
-    $pole = 'w-full bg-[#15161A] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600';
+    $pole = 'w-full bg-tlo border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600';
     $etykieta = 'block text-xs font-mono text-zinc-400 mb-1.5';
-    $kafelek = 'bg-[#1F2128] border border-zinc-800 hover:border-zinc-600 peer-checked:border-orange-600 peer-checked:bg-orange-600/10 transition';
+    $kafelek = 'bg-karta border border-zinc-800 hover:border-zinc-600 peer-checked:border-orange-600 peer-checked:bg-orange-600/10 transition';
 @endphp
 
 <a href="{{ route('pracownik.reservations.plan') }}" class="inline-block text-sm text-zinc-400 hover:text-zinc-200 mb-4">← Plan dnia</a>
@@ -42,7 +42,7 @@
             @endunless
 
             @if ($mojeUslugi->isEmpty())
-                <p class="text-sm text-zinc-500 bg-[#1F2128] border border-zinc-800 px-4 py-3" style="border-radius: 2px;">
+                <p class="text-sm text-zinc-500 bg-karta border border-zinc-800 px-4 py-3" style="border-radius: 2px;">
                     Nie masz przypisanych specjalizacji, więc nie możesz przyjąć wizyty na siebie. Skontaktuj się z administratorem.
                 </p>
             @endif
@@ -80,7 +80,7 @@
                     </p>
                     <div class="space-y-1.5">
                         @foreach ($inneUslugi as $u)
-                            <div class="flex items-center justify-between gap-4 px-4 py-2.5 bg-[#1F2128]/50 border border-zinc-800/60 opacity-60 cursor-not-allowed" style="border-radius: 2px;" aria-disabled="true">
+                            <div class="flex items-center justify-between gap-4 px-4 py-2.5 bg-karta/50 border border-zinc-800/60 opacity-60 cursor-not-allowed" style="border-radius: 2px;" aria-disabled="true">
                                 <p class="text-sm text-zinc-300">
                                     {{ $u->nazwa }}
                                     <span class="ml-2 text-xs font-mono text-zinc-500">wymaga: {{ $u->specjalizacja?->nazwa ?? '—' }}</span>
@@ -103,7 +103,7 @@
             @if ($czyAdmin)
                 <div class="mb-5 max-w-sm">
                     <label for="pole-mechanik" class="{{ $etykieta }}">MECHANIK</label>
-                    <select id="pole-mechanik" name="id_mechanika" class="w-full bg-[#1F2128] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
+                    <select id="pole-mechanik" name="id_mechanika" class="w-full bg-karta border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
                         <option value="">Dowolny mechanik (najwcześniejszy termin)</option>
                     </select>
                     <p class="text-xs text-zinc-500 mt-1.5">Lista zawiera tylko mechaników, którzy wykonują wszystkie wybrane usługi.</p>
@@ -158,7 +158,7 @@
                         <input type="email" name="email" value="{{ old('email') }}" maxlength="100" class="{{ $pole }}" style="border-radius: 2px;">
                     </div>
                 </div>
-                <p class="mt-4 text-xs text-zinc-500 bg-[#1F2128] border border-zinc-800 px-4 py-3" style="border-radius: 2px;">
+                <p class="mt-4 text-xs text-zinc-500 bg-karta border border-zinc-800 px-4 py-3" style="border-radius: 2px;">
                     Zapytaj klienta, czy chce dostać potwierdzenie na e-mail – będzie też mógł sprawdzać historię napraw auta przez internet.
                     Po podaniu adresu klient otrzyma potwierdzenie wizyty i link do ustawienia hasła.
                 </p>
@@ -198,7 +198,7 @@
         <section data-krok="5" class="hidden">
             <h2 class="text-lg font-semibold text-zinc-50 mb-1">Sprawdź i zapisz</h2>
             <p class="text-sm text-zinc-500 mb-5">Wizyta zostanie zapisana jako zatwierdzona.</p>
-            <div id="potwierdzenie" class="bg-[#1F2128] border border-zinc-800 divide-y divide-zinc-800 mb-5" style="border-radius: 2px;"></div>
+            <div id="potwierdzenie" class="bg-karta border border-zinc-800 divide-y divide-zinc-800 mb-5" style="border-radius: 2px;"></div>
 
             <label class="{{ $etykieta }}">UWAGI (OPCJONALNIE)</label>
             <textarea name="uwagi" rows="3" maxlength="500" placeholder="np. klient zgłasza stuki przy hamowaniu"
@@ -218,7 +218,7 @@
         </div>
     </div>
 
-    <aside class="bg-[#1F2128] border border-zinc-800 p-5 lg:sticky lg:top-6" style="border-radius: 2px;">
+    <aside class="bg-karta border border-zinc-800 p-5 lg:sticky lg:top-6" style="border-radius: 2px;">
         <p class="text-xs font-mono text-orange-500 mb-3">PODSUMOWANIE</p>
         <p class="text-xs font-mono text-zinc-500 mb-2">USŁUGI (<span id="pods-liczba">0</span>)</p>
         <div id="pods-uslugi" class="space-y-1.5 text-sm mb-4"></div>
@@ -430,7 +430,7 @@ function renderujKlientow(klienci) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'w-full text-left px-4 py-2.5 border transition '
-            + (wybrany ? 'border-orange-600 bg-orange-600/10' : 'border-zinc-800 bg-[#1F2128] hover:border-zinc-600');
+            + (wybrany ? 'border-orange-600 bg-orange-600/10' : 'border-zinc-800 bg-karta hover:border-zinc-600');
         btn.style.borderRadius = '2px';
         const nazwa = document.createElement('p');
         nazwa.className = 'text-sm font-medium text-zinc-100';
@@ -503,7 +503,7 @@ function opcjaPojazdu(wartosc, opis) {
         pokazNowyPojazd();
     });
     const div = document.createElement('div');
-    div.className = 'px-4 py-3 text-sm font-medium text-zinc-100 bg-[#1F2128] border border-zinc-800 hover:border-zinc-600 peer-checked:border-orange-600 peer-checked:bg-orange-600/10 transition';
+    div.className = 'px-4 py-3 text-sm font-medium text-zinc-100 bg-karta border border-zinc-800 hover:border-zinc-600 peer-checked:border-orange-600 peer-checked:bg-orange-600/10 transition';
     div.style.borderRadius = '2px';
     div.textContent = opis;
     label.append(input, div);

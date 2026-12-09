@@ -42,7 +42,7 @@
                 </a>
             @endforeach
         </nav>
-        <form method="GET" action="{{ route('admin.users.index') }}" class="mb-2 flex items-center gap-2 px-3 h-[38px] bg-[#1F2128] border border-zinc-700 focus-within:border-orange-600" style="border-radius: 2px;">
+        <form method="GET" action="{{ route('admin.users.index') }}" class="mb-2 flex items-center gap-2 px-3 h-[38px] bg-karta border border-zinc-700 focus-within:border-orange-600" style="border-radius: 2px;">
             @if ($filtr !== 'wszyscy') <input type="hidden" name="rola" value="{{ $filtr }}"> @endif
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-zinc-400"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
             <label for="szukaj" class="sr-only">Szukaj użytkownika</label>
@@ -51,7 +51,7 @@
         </form>
     </div>
 
-    <div class="relative bg-[#1F2128] border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
+    <div class="relative bg-karta border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
         <table class="w-full text-sm">
             <thead>
                 <tr class="border-b border-zinc-800 text-left">
@@ -68,7 +68,7 @@
                         [$rolaNazwa, $rolaStyl, $awatarStyl] = $role[$u->rola] ?? ['?', '', 'bg-zinc-700'];
                         $inicjaly = mb_strtoupper(mb_substr($u->imie, 0, 1) . mb_substr($u->nazwisko, 0, 1), 'UTF-8');
                     @endphp
-                    <tr class="border-b border-zinc-800/60 hover:bg-white/[0.02]">
+                    <tr class="border-b border-zinc-800/60 hover:bg-nakladka">
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
                                 <span class="w-[34px] h-[34px] shrink-0 flex items-center justify-center text-xs font-bold text-zinc-50 {{ $awatarStyl }}" style="border-radius: 50%;">{{ $inicjaly }}</span>

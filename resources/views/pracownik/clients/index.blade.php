@@ -16,7 +16,7 @@
     <h1 class="text-2xl font-bold text-zinc-50 mb-5">Klienci i pojazdy</h1>
 
     <form method="GET" action="{{ route('pracownik.clients.index') }}"
-          class="flex items-center gap-3 px-4 mb-5 bg-[#1F2128] border border-zinc-700 focus-within:border-orange-600 transition" style="border-radius: 2px;">
+          class="flex items-center gap-3 px-4 mb-5 bg-karta border border-zinc-700 focus-within:border-orange-600 transition" style="border-radius: 2px;">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-zinc-400 shrink-0">
             <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path>
         </svg>
@@ -37,7 +37,7 @@
 
     <div class="flex flex-wrap gap-5 items-start">
 
-        <section aria-label="Wyniki" class="flex-[1_1_300px] min-w-0 max-w-[380px] bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;">
+        <section aria-label="Wyniki" class="flex-[1_1_300px] min-w-0 max-w-[380px] bg-karta border border-zinc-800" style="border-radius: 2px;">
             @forelse ($klienci as $k)
                 @php
                     $zaznaczony = $wybrany && $wybrany->id_uzytkownika === $k->id_uzytkownika;
@@ -45,7 +45,7 @@
                 @endphp
                 <a href="{{ route('pracownik.clients.index', array_filter(['q' => $q, 'klient' => $k->id_uzytkownika])) }}"
                    @if ($zaznaczony) aria-current="true" @endif
-                   class="block px-4 py-3.5 border-b border-zinc-800 transition {{ $zaznaczony ? 'bg-orange-600/10 shadow-[inset_3px_0_0_#EA580C]' : 'hover:bg-white/[0.02]' }}">
+                   class="block px-4 py-3.5 border-b border-zinc-800 transition {{ $zaznaczony ? 'bg-orange-600/10 shadow-[inset_3px_0_0_var(--color-orange-600)]' : 'hover:bg-nakladka' }}">
                     <div class="flex items-baseline justify-between gap-2">
                         <span class="text-sm font-semibold text-zinc-50">{{ $k->imie }} {{ $k->nazwisko }}</span>
                         <span class="text-xs text-zinc-400 whitespace-nowrap">{{ $wizyty }} {{ $odmiana($wizyty, 'wizyta', 'wizyty', 'wizyt') }}</span>
@@ -55,8 +55,8 @@
                         <div class="flex flex-wrap gap-1.5 mt-2">
                             @foreach ($k->pojazdy as $p)
                                 <span class="inline-flex items-stretch border border-zinc-400 overflow-hidden" style="border-radius: 3px;">
-                                    <span class="w-1.5 bg-blue-700"></span>
-                                    <span class="bg-zinc-100 text-zinc-900 font-mono font-bold text-[11px] tracking-wider px-1">{{ $p->numer_rejestracyjny }}</span>
+                                    <span class="w-1.5 bg-tablica"></span>
+                                    <span class="bg-white text-black font-mono font-bold text-[11px] tracking-wider px-1">{{ $p->numer_rejestracyjny }}</span>
                                 </span>
                             @endforeach
                         </div>
@@ -86,7 +86,7 @@
             @endphp
             <section aria-label="Karta klienta" class="flex-[2_1_420px] min-w-0 space-y-3">
 
-                <div class="bg-[#1F2128] border border-zinc-800 p-5 flex flex-wrap items-center gap-4" style="border-radius: 2px;">
+                <div class="bg-karta border border-zinc-800 p-5 flex flex-wrap items-center gap-4" style="border-radius: 2px;">
                     <div class="w-[52px] h-[52px] shrink-0 flex items-center justify-center bg-orange-600 text-white text-lg font-bold" style="border-radius: 50%;">
                         {{ $inicjaly }}
                     </div>
@@ -120,7 +120,7 @@
                         $otwarte = $jedenPojazd || ($fraza !== '' && str_contains($tablica, $fraza));
                     @endphp
 
-                    <details class="group bg-[#1F2128] border border-zinc-800 hover:border-zinc-700 open:border-zinc-700 transition" style="border-radius: 2px;" @if ($otwarte) open @endif>
+                    <details class="group bg-karta border border-zinc-800 hover:border-zinc-700 open:border-zinc-700 transition" style="border-radius: 2px;" @if ($otwarte) open @endif>
                         <summary class="list-none cursor-pointer px-5 py-4 [&::-webkit-details-marker]:hidden">
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <div class="min-w-0">
@@ -131,8 +131,8 @@
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <span class="inline-flex items-stretch border border-zinc-400 overflow-hidden" style="border-radius: 3px;">
-                                        <span class="w-2 bg-blue-700"></span>
-                                        <span class="bg-zinc-100 text-zinc-900 font-mono font-bold text-sm tracking-wider px-2 py-0.5">{{ $p->numer_rejestracyjny }}</span>
+                                        <span class="w-2 bg-tablica"></span>
+                                        <span class="bg-white text-black font-mono font-bold text-sm tracking-wider px-2 py-0.5">{{ $p->numer_rejestracyjny }}</span>
                                     </span>
                                     <span class="text-zinc-400 transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
                                 </div>
@@ -191,7 +191,7 @@
                         </div>
                     </details>
                 @empty
-                    <div class="bg-[#1F2128] border border-dashed border-zinc-700 p-8 text-center text-sm text-zinc-400" style="border-radius: 2px;">
+                    <div class="bg-karta border border-dashed border-zinc-700 p-8 text-center text-sm text-zinc-400" style="border-radius: 2px;">
                         Klient nie dodał jeszcze żadnego pojazdu.
                     </div>
                 @endforelse

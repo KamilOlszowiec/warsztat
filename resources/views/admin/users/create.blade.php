@@ -12,7 +12,7 @@
         </div>
         <div class="flex gap-2.5">
             <a href="{{ route('admin.users.index') }}"
-               class="inline-flex items-center min-h-[44px] px-4 border border-zinc-700 text-zinc-300 hover:text-white text-sm font-medium" style="border-radius: 2px;">Anuluj</a>
+               class="inline-flex items-center min-h-[44px] px-4 border border-zinc-700 text-zinc-300 hover:text-zinc-50 text-sm font-medium" style="border-radius: 2px;">Anuluj</a>
             <button type="submit" form="form-uzytkownika"
                     class="min-h-[44px] px-5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition" style="border-radius: 2px;">Utwórz konto</button>
         </div>

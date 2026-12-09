@@ -6,7 +6,7 @@
 <h1 class="text-2xl font-bold text-zinc-50 mb-6">Nowa specjalizacja</h1>
 
 <form method="POST" action="{{ route('admin.specializations.store') }}"
-      class="bg-[#1F2128] border border-zinc-800 p-6 max-w-md space-y-4" style="border-radius: 2px;">
+      class="bg-karta border border-zinc-800 p-6 max-w-md space-y-4" style="border-radius: 2px;">
     @csrf
 
     @include('admin.specializations._form')

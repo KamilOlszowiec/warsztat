@@ -85,7 +85,7 @@ export function kalendarz(element, pole, { dzisiaj, maksData, dniZamkniete, dniW
             let klasy = 'h-9 text-sm transition ';
             if (tekst === pole.value) klasy += 'bg-orange-600 text-white font-semibold';
             else if (niedostepny) klasy += 'text-zinc-700 cursor-not-allowed' + (dzienWolny ? ' line-through' : '');
-            else klasy += 'text-zinc-200 hover:bg-white/10';
+            else klasy += 'text-zinc-200 hover:bg-nakladka-2';
             if (tekst === dzisiaj && tekst !== pole.value) klasy += ' ring-1 ring-inset ring-zinc-600';
 
             btn.className = klasy;
@@ -294,7 +294,7 @@ export function kroki(formularz, { liczba, gotowy, poWejsciu, wstecz, dalej, zat
         document.querySelectorAll('[data-krok-wskaznik]').forEach(b => {
             const n = Number(b.dataset.krokWskaznik);
             b.querySelector('.krok-kolko').className = 'krok-kolko w-9 h-9 flex items-center justify-center text-sm font-semibold border transition '
-                + (n <= krok ? 'bg-orange-600 border-orange-600 text-white' : 'bg-[#1F2128] border-zinc-700 text-zinc-500');
+                + (n <= krok ? 'bg-orange-600 border-orange-600 text-white' : 'bg-karta border-zinc-700 text-zinc-500');
             b.querySelector('.krok-nazwa').className = 'krok-nazwa text-xs ' + (n === krok ? 'text-zinc-100 font-medium' : 'text-zinc-500');
             b.disabled = !moznaWejsc(n);
         });

@@ -4,20 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Panel klienta')</title>
+    @include('layouts.partials.motyw')
     @vite('resources/css/app.css')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background: #15161A; }
+        body { font-family: 'Inter', sans-serif; background: var(--color-tlo, #15161A); }
         /* Na telefonie strona nie przewija się w poziomie – szerokie tabele przewijają się we własnych kontenerach */
         @media (max-width: 1023px) {
             html { overflow-x: hidden; }
         }
-        .nav-link { border-radius: 2px; color: #D4D4D8; }
-        .nav-link svg { color: #A1A1AA; }
-        .nav-link:not(.active):hover { background: #ffffff08; color: #FAFAFA; }
-        .nav-link.active { background: #EA580C1F; color: #FAFAFA; }
-        .nav-link.active svg { color: #F97316; }
+        /* Kolory menu pobierane ze zmiennych motywu (resources/css/app.css) */
+        .nav-link { border-radius: 2px; color: var(--color-zinc-300); }
+        .nav-link svg { color: var(--color-zinc-400); }
+        .nav-link:not(.active):hover { background: var(--color-nakladka-2); color: var(--color-zinc-50); }
+        .nav-link.active { background: var(--color-nav-aktywny); color: var(--color-zinc-50); }
+        .nav-link.active svg { color: var(--color-orange-500); }
+        :root[data-motyw="jasny"] .nav-link.active { color: #FFFFFF; }
+        :root[data-motyw="jasny"] .nav-link.active svg { color: #FFFFFF; }
     </style>
 </head>
 <body class="min-h-screen text-zinc-100 lg:flex">
@@ -35,9 +39,9 @@
 
     @include('layouts.partials.pasek-mobilny')
 
-    <aside id="menu-boczne" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] overflow-y-auto -translate-x-full transition-transform duration-200
+    <aside id="menu-boczne" class="zawsze-ciemny fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] overflow-y-auto -translate-x-full transition-transform duration-200
                   lg:static lg:z-auto lg:w-64 lg:max-w-none lg:translate-x-0 lg:overflow-visible lg:transition-none
-                  bg-[#1F2128] border-r border-zinc-800 flex flex-col shrink-0 min-h-screen">
+                  bg-karta border-r border-zinc-800 flex flex-col shrink-0 min-h-screen">
         @include('layouts.partials.zamknij-menu')
 
         <div class="flex items-center gap-3 px-5 py-5">
@@ -50,6 +54,7 @@
                 <p class="font-bold text-[15px] text-zinc-50">Warsztat</p>
                 <p class="text-[11px] font-mono text-zinc-400">PANEL KLIENTA</p>
             </div>
+            @include('layouts.partials.przelacznik-motywu')
         </div>
 
         <nav class="flex-1 px-3 pb-4 border-t border-zinc-800" aria-label="Menu klienta">

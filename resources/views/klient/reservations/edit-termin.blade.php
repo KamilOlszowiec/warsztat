@@ -32,7 +32,7 @@
         <div class="max-w-sm">
             <label for="pole-mechanik" class="block text-xs font-mono text-zinc-400 mb-1.5">MECHANIK</label>
             <select id="pole-mechanik" name="id_mechanika"
-                    class="w-full bg-[#1F2128] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
+                    class="w-full bg-karta border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600" style="border-radius: 2px;">
                 <option value="">Dowolny mechanik (najwcześniejszy termin)</option>
                 @foreach ($mechanicy as $m)
                     <option value="{{ $m['id'] }}" {{ (string) $wybranyMechanik === (string) $m['id'] ? 'selected' : '' }}>

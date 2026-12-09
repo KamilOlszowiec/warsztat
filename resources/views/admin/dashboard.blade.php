@@ -22,7 +22,7 @@
         </a>
     </div>
 
-    <section class="bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;" aria-label="Wymaga uwagi">
+    <section class="bg-karta border border-zinc-800" style="border-radius: 2px;" aria-label="Wymaga uwagi">
         <div class="flex items-baseline justify-between px-5 py-4 border-b border-zinc-800">
             <h2 class="font-semibold text-zinc-50">Wymaga uwagi</h2>
             <span class="text-[11px] font-mono text-zinc-400">
@@ -52,24 +52,24 @@
     </section>
 
     <section class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4" aria-label="Liczby">
-        <div class="bg-[#1F2128] border border-zinc-800 px-5 py-4" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 px-5 py-4" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">DZIŚ</p>
             <p class="text-3xl font-bold text-zinc-50 mt-1.5">{{ $liczby['dzisWizyt'] }} <span class="text-sm font-medium text-zinc-400">wizyt</span></p>
             <p class="text-[13px] mt-0.5 {{ $liczby['dzisOczekujacych'] ? 'text-yellow-400' : 'text-zinc-400' }}">
                 {{ $liczby['dzisOczekujacych'] ? $liczby['dzisOczekujacych'] . ' oczekujące' : 'wszystkie potwierdzone' }}
             </p>
         </div>
-        <div class="bg-[#1F2128] border border-zinc-800 px-5 py-4" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 px-5 py-4" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">TEN TYDZIEŃ</p>
             <p class="text-3xl font-bold text-zinc-50 mt-1.5">{{ $liczby['tydzienWizyt'] }} <span class="text-sm font-medium text-zinc-400">wizyt</span></p>
             <p class="text-[13px] text-zinc-400 mt-0.5">{{ $liczby['tydzienZakonczonych'] }} już zakończonych</p>
         </div>
-        <div class="bg-[#1F2128] border border-zinc-800 px-5 py-4" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 px-5 py-4" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">OBŁOŻENIE ZESPOŁU</p>
             <p class="text-3xl font-bold text-zinc-50 mt-1.5">{{ $liczby['oblozenieProcent'] !== null ? $liczby['oblozenieProcent'] . '%' : '—' }}</p>
             <p class="text-[13px] text-zinc-400 mt-0.5">{{ $liczby['oblozenieGodziny'] }} zmian w tym tygodniu</p>
         </div>
-        <div class="bg-[#1F2128] border border-zinc-800 px-5 py-4" style="border-radius: 2px;">
+        <div class="bg-karta border border-zinc-800 px-5 py-4" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">PRZYCHÓD · {{ mb_strtoupper($liczby['miesiac'], 'UTF-8') }}</p>
             <p class="text-3xl font-bold text-zinc-50 mt-1.5">{{ number_format($liczby['przychod'], 0, ',', ' ') }} <span class="text-sm font-medium text-zinc-400">zł</span></p>
             <p class="text-[13px] text-zinc-400 mt-0.5">z zakończonych wizyt, wg cennika</p>
@@ -78,7 +78,7 @@
 
     <div class="flex flex-wrap gap-6 items-start">
 
-        <section class="flex-[1_1_400px] min-w-0 bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;" aria-label="Obłożenie mechaników">
+        <section class="flex-[1_1_400px] min-w-0 bg-karta border border-zinc-800" style="border-radius: 2px;" aria-label="Obłożenie mechaników">
             <div class="flex items-baseline justify-between px-5 py-4 border-b border-zinc-800">
                 <h2 class="font-semibold text-zinc-50">Obłożenie w tym tygodniu</h2>
                 <a href="{{ route('admin.shifts.index') }}" class="text-[13px] text-orange-500 hover:text-orange-400">Grafik →</a>
@@ -110,7 +110,7 @@
             </div>
         </section>
 
-        <section class="flex-[1_1_340px] min-w-0 bg-[#1F2128] border border-zinc-800" style="border-radius: 2px;" aria-label="Najczęstsze usługi">
+        <section class="flex-[1_1_340px] min-w-0 bg-karta border border-zinc-800" style="border-radius: 2px;" aria-label="Najczęstsze usługi">
             <div class="flex items-baseline justify-between px-5 py-4 border-b border-zinc-800">
                 <h2 class="font-semibold text-zinc-50">Najczęstsze usługi</h2>
                 <span class="text-[11px] font-mono text-zinc-400">OSTATNIE 30 DNI</span>

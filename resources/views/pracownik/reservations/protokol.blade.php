@@ -4,7 +4,7 @@
 @section('content')
 @php
     $r = $rezerwacja;
-    $pole = 'w-full bg-[#15161A] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600';
+    $pole = 'w-full bg-tlo border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600';
     $etykieta = 'block text-xs font-mono text-zinc-400 mb-1.5';
 @endphp
 
@@ -24,7 +24,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 items-start">
         <form method="POST" action="{{ route('pracownik.reservations.protokol.update', $r) }}"
-              class="bg-[#1F2128] border border-zinc-800 p-6 space-y-5" style="border-radius: 2px;">
+              class="bg-karta border border-zinc-800 p-6 space-y-5" style="border-radius: 2px;">
             @csrf
             @method('PUT')
 
@@ -97,7 +97,7 @@
         </form>
 
         {{-- Informacje o wizycie --}}
-        <aside class="bg-[#1F2128] border border-zinc-800 divide-y divide-zinc-800" style="border-radius: 2px;">
+        <aside class="bg-karta border border-zinc-800 divide-y divide-zinc-800" style="border-radius: 2px;">
             <div class="px-5 py-4">
                 <p class="text-[11px] font-mono text-zinc-400 mb-1">WIZYTA</p>
                 <p class="text-zinc-100">{{ $r->termin_rozpoczecia->translatedFormat('l, j F Y') }}</p>

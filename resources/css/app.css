@@ -5,8 +5,20 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-@theme {
+@theme static {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* Kolory powierzchni zależne od motywu (wartości dla motywu ciemnego) */
+    --color-tlo: #15161A;
+    --color-karta: #1F2128;
+    --color-karta-2: #18191D;
+    --color-karta-3: #1C1D22;
+    --color-nakladka: rgb(255 255 255 / 0.02);
+    --color-nakladka-2: rgb(255 255 255 / 0.07);
+    --color-nav-aktywny: rgb(234 88 12 / 0.12);
+    --color-siatka-godzina: #2C2D33;
+    --color-siatka-polgodzina: #232429;
+    --color-tablica: #1D4ED8; /* niebieski pasek tablicy rejestracyjnej (ten sam w obu motywach) */
 }
 
 @layer base {
@@ -28,4 +40,117 @@
     textarea::placeholder {
         color: var(--color-gray-400);
     }
+}
+/*
+ * Motyw jasny – włączany atrybutem data-motyw="jasny" na <html>.
+ * Widoki używają klas zaprojektowanych dla motywu ciemnego (np. text-zinc-50 dla nagłówków),
+ * dlatego w motywie jasnym skala szarości jest odwrócona, a jasne odcienie kolorów
+ * (używane jako tekst na ciemnym tle) zastąpione ciemniejszymi.
+ */
+:root {
+    color-scheme: dark;
+}
+
+:root[data-motyw="jasny"] {
+    color-scheme: light;
+
+    --color-tlo: #F4F4F5;
+    --color-karta: #FFFFFF;
+    --color-karta-2: #FAFAFA;
+    --color-karta-3: #F4F4F5;
+    --color-nakladka: rgb(0 0 0 / 0.025);
+    --color-nakladka-2: rgb(0 0 0 / 0.05);
+    --color-nav-aktywny: #DBEAFE;
+    --color-siatka-godzina: #E4E4E7;
+    --color-siatka-polgodzina: #F1F1F3;
+
+    --color-zinc-50: #18181B;
+    --color-zinc-100: #27272A;
+    --color-zinc-200: #3F3F46;
+    --color-zinc-300: #52525B;
+    --color-zinc-400: #5F5F69;
+    --color-zinc-500: #82828C;
+    --color-zinc-600: #B4B4BC;
+    --color-zinc-700: #D4D4D8;
+    --color-zinc-800: #E4E4E7;
+    --color-zinc-900: #F4F4F5;
+    --color-zinc-950: #FAFAFA;
+
+    /* Kolor akcentu: w motywie jasnym niebieski zamiast pomarańczowego
+       (klasy *-orange-* w widokach wskazują na te zmienne) */
+    --color-orange-50: #EFF6FF;
+    --color-orange-100: #DBEAFE;
+    --color-orange-300: #1E40AF;
+    --color-orange-400: #1D4ED8;
+    --color-orange-500: #2563EB;
+    --color-orange-600: #2563EB;
+    --color-orange-700: #1D4ED8;
+
+    /* Status "zakończona" i przyciski protokołu są w ciemnym motywie niebieskie;
+       w jasnym zmieniają się na fioletowe, żeby nie zlewały się z akcentem */
+    --color-blue-400: #6D28D9;
+    --color-blue-500: #7C3AED;
+    --color-blue-600: #7C3AED;
+    --color-blue-700: #6D28D9;
+
+    --color-red-200: #7F1D1D;
+    --color-red-300: #991B1B;
+    --color-red-400: #B91C1C;
+    --color-red-800: #FCA5A5;
+    --color-red-900: #FECACA;
+
+    --color-yellow-200: #713F12;
+    --color-yellow-400: #A16207;
+    --color-yellow-900: #FEF08A;
+
+    --color-amber-300: #92400E;
+    --color-amber-400: #B45309;
+
+    --color-green-200: #14532D;
+    --color-green-300: #166534;
+    --color-green-400: #15803D;
+    --color-green-900: #BBF7D0;
+
+    --color-blue-900: #DDD6FE;
+}
+
+/*
+ * Menu boczne (i lewy panel ekranu logowania) ma w obu motywach ten sam grafitowy kolor.
+ * W motywie jasnym przywracamy w nim wartości z motywu ciemnego – zmienne CSS dziedziczą się,
+ * więc wszystkie elementy wewnątrz menu korzystają z ciemnej palety.
+ * Kolor akcentu (niebieski) pozostaje taki jak w reszcie motywu jasnego.
+ */
+:root[data-motyw="jasny"] .zawsze-ciemny {
+    color-scheme: dark;
+
+    --color-karta: #1F2128;
+    --color-nakladka: rgb(255 255 255 / 0.02);
+    --color-nakladka-2: rgb(255 255 255 / 0.07);
+    --color-nav-aktywny: #2563EB;
+
+    --color-zinc-50: #FAFAFA;
+    --color-zinc-100: #F4F4F5;
+    --color-zinc-200: #E4E4E7;
+    --color-zinc-300: #D4D4D8;
+    --color-zinc-400: #9F9FA9;
+    --color-zinc-500: #71717B;
+    --color-zinc-600: #52525C;
+    --color-zinc-700: #3F3F46;
+    --color-zinc-800: #27272A;
+    --color-zinc-900: #18181B;
+    --color-zinc-950: #09090B;
+
+    --color-orange-300: #93C5FD;
+    --color-orange-400: #60A5FA;
+    --color-orange-500: #3B82F6;
+
+    --color-red-400: #F87171;
+    --color-yellow-200: #FEF08A;
+    --color-yellow-900: #713F12;
+}
+
+/* Przełącznik pokazuje opcję przeciwną do bieżącego motywu */
+:root[data-motyw="jasny"] .tylko-ciemny,
+:root:not([data-motyw="jasny"]) .tylko-jasny {
+    display: none;
 }

@@ -4,17 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Warsztat') — System rezerwacji</title>
+    @include('layouts.partials.motyw')
     @vite('resources/css/app.css')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background: #15161A; }
+        body { font-family: 'Inter', sans-serif; background: var(--color-tlo, #15161A); }
     </style>
 </head>
 <body class="min-h-screen text-zinc-100 flex">
 
+    @include('layouts.partials.przelacznik-motywu-ikona')
+
     {{-- Panel warsztatu --}}
-    <aside class="hidden lg:flex w-[46%] max-w-[620px] shrink-0 flex-col justify-between gap-10 px-14 py-12 bg-[#1F2128] border-r border-zinc-800">
+    <aside class="zawsze-ciemny hidden lg:flex w-[46%] max-w-[620px] shrink-0 flex-col justify-between gap-10 px-14 py-12 bg-karta border-r border-zinc-800">
         <a href="{{ route('login') }}" class="flex items-center gap-3 w-fit">
             <span class="w-10 h-10 flex items-center justify-center bg-orange-600" style="border-radius: 2px;">
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -35,7 +38,7 @@
                 ] as [$tytul, $opis, $ikona])
                     <li class="flex gap-3.5 items-start">
                         <span class="w-9 h-9 shrink-0 flex items-center justify-center bg-orange-600/10" style="border-radius: 50%;">
-                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $ikona !!}</svg>
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-orange-400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $ikona !!}</svg>
                         </span>
                         <span>
                             <span class="block text-[15px] font-semibold text-zinc-100">{{ $tytul }}</span>

@@ -14,7 +14,7 @@
         $spec->id_specjalizacji => $spec->pracownicy->map(fn ($p) => $p->imie . ' ' . $p->nazwisko)->values(),
     ]);
 
-    $pole = 'w-full bg-[#15161A] border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600';
+    $pole = 'w-full bg-tlo border border-zinc-700 text-zinc-100 px-3 py-2.5 focus:outline-none focus:border-orange-600';
 @endphp
 
 @if ($errors->any())
@@ -57,12 +57,12 @@
     <div>
         <p id="etykieta-czas" class="block text-xs font-mono text-zinc-400 mb-1.5">CZAS TRWANIA</p>
         <input type="hidden" name="czas_trwania" id="pole-czas" value="{{ $czas }}">
-        <div class="flex items-stretch h-[42px] border border-zinc-700 bg-[#15161A]" style="border-radius: 2px;" role="group" aria-labelledby="etykieta-czas">
+        <div class="flex items-stretch h-[42px] border border-zinc-700 bg-tlo" style="border-radius: 2px;" role="group" aria-labelledby="etykieta-czas">
             <button type="button" id="czas-minus" aria-label="Skróć o 30 minut"
-                class="w-11 shrink-0 text-lg text-zinc-300 hover:text-white hover:bg-white/5 disabled:opacity-30 disabled:hover:bg-transparent border-r border-zinc-700">−</button>
+                class="w-11 shrink-0 text-lg text-zinc-300 hover:text-zinc-50 hover:bg-nakladka-2 disabled:opacity-30 disabled:hover:bg-transparent border-r border-zinc-700">−</button>
             <output id="czas-opis" for="pole-czas" aria-live="polite" class="flex-1 flex items-center justify-center font-mono text-sm font-semibold text-zinc-50"></output>
             <button type="button" id="czas-plus" aria-label="Wydłuż o 30 minut"
-                class="w-11 shrink-0 text-lg text-zinc-300 hover:text-white hover:bg-white/5 disabled:opacity-30 disabled:hover:bg-transparent border-l border-zinc-700">+</button>
+                class="w-11 shrink-0 text-lg text-zinc-300 hover:text-zinc-50 hover:bg-nakladka-2 disabled:opacity-30 disabled:hover:bg-transparent border-l border-zinc-700">+</button>
         </div>
         <p class="text-xs text-zinc-500 mt-1">Co 30 minut, od 30 min do 8 h.</p>
         @error('czas_trwania') <p class="text-sm text-red-500 mt-1">{{ $message }}</p> @enderror
@@ -81,7 +81,7 @@
     @error('id_specjalizacji') <p class="text-sm text-red-500 mt-1">{{ $message }}</p> @enderror
 </div>
 
-<label class="flex items-center justify-between gap-4 px-4 py-3 border border-zinc-800 bg-[#18191D] cursor-pointer" style="border-radius: 2px;">
+<label class="flex items-center justify-between gap-4 px-4 py-3 border border-zinc-800 bg-karta-2 cursor-pointer" style="border-radius: 2px;">
     <span>
         <span class="block text-sm font-medium text-zinc-100">Usługa aktywna</span>
         <span class="block text-xs text-zinc-400 mt-0.5">Widoczna dla klientów w kreatorze rezerwacji. Wyłączona trafia do zakładki „Ukryte”.</span>
@@ -95,7 +95,7 @@
 
 <div class="pt-1">
     <p class="text-xs font-mono text-zinc-400 mb-1.5">TAK ZOBACZY TO KLIENT</p>
-    <div class="flex items-center justify-between gap-4 px-4 py-2.5 bg-[#15161A] border border-zinc-800" style="border-radius: 2px;">
+    <div class="flex items-center justify-between gap-4 px-4 py-2.5 bg-tlo border border-zinc-800" style="border-radius: 2px;">
         <div class="min-w-0">
             <p class="text-sm font-medium text-zinc-100">
                 <span id="podglad-nazwa">Nazwa usługi</span>

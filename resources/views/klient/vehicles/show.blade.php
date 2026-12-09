@@ -19,7 +19,7 @@
     </div>
 </div>
 
-<div class="bg-[#1F2128] border border-zinc-800 p-6 max-w-lg mb-6" style="border-radius: 2px;">
+<div class="bg-karta border border-zinc-800 p-6 max-w-lg mb-6" style="border-radius: 2px;">
     <dl class="grid grid-cols-2 gap-4 text-sm">
         <div>
             <dt class="text-xs font-mono text-zinc-500 mb-1">ROK PRODUKCJI</dt>
@@ -38,7 +38,7 @@
 
 <p class="text-sm font-mono text-orange-500 mb-3">HISTORIA REZERWACJI</p>
 
-<div class="relative bg-[#1F2128] border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
+<div class="relative bg-karta border border-zinc-800 overflow-x-auto" style="border-radius: 2px;">
     <table class="w-full min-w-[480px] text-sm">
         <thead>
             <tr class="border-b border-zinc-800 text-left">
@@ -49,7 +49,7 @@
         </thead>
         <tbody>
             @forelse ($rezerwacje as $r)
-                <tr class="border-b border-zinc-800/50 hover:bg-white/[0.02]">
+                <tr class="border-b border-zinc-800/50 hover:bg-nakladka">
                     <td class="px-4 py-3 text-zinc-200">{{ $r->nazwy_uslug }}</td>
                     <td class="px-4 py-3 text-zinc-400">{{ $r->termin_rozpoczecia->format('d.m.Y H:i') }}</td>
                     <td class="px-4 py-3">
