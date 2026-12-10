@@ -12,13 +12,40 @@
             <p class="text-sm text-zinc-400 mt-1.5">{{ today()->translatedFormat('l, j F Y') }}</p>
         </div>
         <a href="{{ route('klient.reservations.create') }}"
-           class="inline-flex items-center min-h-[44px] px-5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition" style="border-radius: 2px;">
+           class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition" style="border-radius: 2px;">
             + Umów nową wizytę
         </a>
     </div>
 
     @if ($najblizsza)
-        <section class="border border-orange-600 bg-orange-600/10 p-6 md:px-7 flex flex-wrap items-end justify-between gap-6" style="border-radius: 2px;">
+        {{-- Telefon: zwarta karta najbliższej wizyty, żeby na ekranie mieściły się też kolejne sekcje --}}
+        <a href="{{ route('klient.reservations.show', $najblizsza) }}"
+           class="md:hidden block border border-orange-600 bg-orange-600/10 p-4" style="border-radius: 2px;">
+            <p class="text-[11px] font-mono text-orange-400 mb-3">NAJBLIŻSZA WIZYTA · {{ mb_strtoupper($kiedy, 'UTF-8') }}</p>
+            <div class="flex gap-3.5">
+                <div class="w-14 shrink-0 self-start text-center py-2 bg-karta border border-orange-600" style="border-radius: 2px;">
+                    <p class="text-2xl font-bold leading-none text-zinc-50">{{ $najblizsza->termin_rozpoczecia->format('j') }}</p>
+                    <p class="text-[11px] font-mono text-orange-400 mt-1">{{ mb_strtoupper($najblizsza->termin_rozpoczecia->translatedFormat('M'), 'UTF-8') }}</p>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-zinc-50 leading-snug">{{ $najblizsza->nazwy_uslug }}</p>
+                    <p class="text-sm text-zinc-300 mt-1">
+                        {{ $najblizsza->termin_rozpoczecia->translatedFormat('D') }}, {{ $najblizsza->termin_rozpoczecia->format('H:i') }}
+                        · {{ $najblizsza->pojazd->marka }} {{ $najblizsza->pojazd->model }}
+                    </p>
+                    <p class="text-sm text-zinc-400">
+                        Mechanik: {{ $najblizsza->mechanik ? $najblizsza->mechanik->imie . ' ' . $najblizsza->mechanik->nazwisko : 'zostanie przydzielony' }}
+                    </p>
+                    <div class="flex items-center justify-between gap-3 mt-2.5">
+                        <x-status :status="$najblizsza->status" rozmiar="maly" />
+                        <span class="text-sm font-semibold text-zinc-50">{{ number_format($najblizsza->laczna_cena, 2, ',', ' ') }} zł</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        {{-- Komputer i tablet: pełna karta z terminem, pojazdem, mechanikiem i kosztem --}}
+        <section class="hidden md:flex border border-orange-600 bg-orange-600/10 p-6 md:px-7 flex-wrap items-end justify-between gap-6" style="border-radius: 2px;">
             <div class="flex-1 min-w-0 basis-[520px] space-y-3.5">
                 <div class="flex flex-wrap items-center gap-2.5">
                     <span class="text-xs font-mono text-orange-400">NAJBLIŻSZA WIZYTA</span>
@@ -90,7 +117,27 @@
         </section>
     @endif
 
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    {{-- Telefon: liczniki w jednym pasku --}}
+    <section class="md:hidden bg-karta border border-zinc-800 grid grid-cols-3 divide-x divide-zinc-800" style="border-radius: 2px;">
+        <a href="{{ route('klient.vehicles.index') }}" class="px-2 py-3 text-center">
+            <p class="text-xl font-bold {{ $pojazdy->count() ? 'text-zinc-50' : 'text-zinc-500' }}">{{ $pojazdy->count() }}</p>
+            <p class="text-xs leading-tight text-zinc-400 mt-1">pojazdy<br>w garażu</p>
+        </a>
+        <a href="{{ route('klient.reservations.index') }}" class="px-2 py-3 text-center">
+            <p class="text-xl font-bold {{ $liczbaAktywnych ? 'text-zinc-50' : 'text-zinc-500' }}">{{ $liczbaAktywnych }}</p>
+            <p class="text-xs leading-tight text-zinc-400 mt-1">aktywne<br>rezerwacje</p>
+            @if ($liczbaOczekujacych)
+                <p class="text-xs leading-tight text-yellow-400 mt-1">{{ $liczbaOczekujacych }} {{ $liczbaOczekujacych === 1 ? 'czeka' : 'czekają' }} na potwierdzenie</p>
+            @endif
+        </a>
+        <div class="px-2 py-3 text-center">
+            <p class="text-xl font-bold {{ $liczbaZakonczonych ? 'text-zinc-50' : 'text-zinc-500' }}">{{ $liczbaZakonczonych }}</p>
+            <p class="text-xs leading-tight text-zinc-400 mt-1">zakończone<br>wizyty</p>
+        </div>
+    </section>
+
+    {{-- Komputer i tablet: trzy kafelki z opisem --}}
+    <section class="hidden md:grid grid-cols-3 gap-4">
         <div class="bg-karta border border-zinc-800 p-5 flex flex-col gap-1.5" style="border-radius: 2px;">
             <p class="text-[11px] font-mono text-zinc-400">TWOJE POJAZDY</p>
             <p class="text-3xl font-bold {{ $pojazdy->count() ? 'text-zinc-50' : 'text-zinc-500' }}">{{ $pojazdy->count() }}</p>

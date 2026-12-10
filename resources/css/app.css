@@ -18,6 +18,8 @@
     --color-nav-aktywny: rgb(234 88 12 / 0.12);
     --color-siatka-godzina: #2C2D33;
     --color-siatka-polgodzina: #232429;
+    --color-kreska-1: rgb(24 25 29 / 0.9); /* kreskowanie godzin poza zmianą na planie dnia */
+    --color-kreska-2: rgb(36 37 43 / 0.9);
     --color-tablica: #1D4ED8; /* niebieski pasek tablicy rejestracyjnej (ten sam w obu motywach) */
 }
 
@@ -63,6 +65,8 @@
     --color-nav-aktywny: #DBEAFE;
     --color-siatka-godzina: #E4E4E7;
     --color-siatka-polgodzina: #F1F1F3;
+    --color-kreska-1: #F4F4F5;
+    --color-kreska-2: #E4E4E7;
 
     --color-zinc-50: #18181B;
     --color-zinc-100: #27272A;

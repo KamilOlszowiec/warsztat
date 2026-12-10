@@ -9,7 +9,7 @@
         'zakończona'   => 'bg-blue-900/40 border-l-[3px] border-blue-400',
     ];
     $tloSiatki = 'background-image: repeating-linear-gradient(to bottom, var(--color-siatka-godzina) 0 1px, transparent 1px 64px), repeating-linear-gradient(to bottom, var(--color-siatka-polgodzina) 0 1px, transparent 1px 32px);';
-    $kreskowanie = 'background: repeating-linear-gradient(135deg, rgba(24,25,29,0.9) 0 6px, rgba(36,37,43,0.9) 6px 12px);';
+    $kreskowanie = 'background: repeating-linear-gradient(135deg, var(--color-kreska-1) 0 6px, var(--color-kreska-2) 6px 12px);';
     $liczbaKolumn = count($kolumny);
     $siatka = 'grid-template-columns: 56px repeat(' . max($liczbaKolumn, 1) . ', minmax(150px, 1fr));';
     $url = fn ($r) => route('pracownik.reservations.plan', ['data' => $dzien->toDateString(), 'wizyta' => $r->id_rezerwacji]);
